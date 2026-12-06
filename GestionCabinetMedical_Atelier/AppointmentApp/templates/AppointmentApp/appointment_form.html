@@ -1,0 +1,9 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}{% if object %}Modifier{% else %}Ajouter{% endif %} un rendez-vous | Cabinet médical{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Planifier une consultation</p><h1>{% if object %}Modifier le rendez-vous{% elif patient %}Prendre rendez-vous{% else %}Ajouter un rendez-vous{% endif %}</h1>{% if patient %}<p>Patient : {{ patient }}</p>{% endif %}</div></div>
+<section class="panel form-panel"><form class="form-body" method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <div class="form-actions"><button class="button button-primary" type="submit">Enregistrer</button>{% if patient %}<a class="button button-secondary" href="{% url 'mes_rdv' patient.pk %}">Retour</a>{% else %}<a class="button button-secondary" href="{% url 'list_rdv' %}">Retour au planning</a>{% endif %}</div>
+</form></section>
+{% endblock %}

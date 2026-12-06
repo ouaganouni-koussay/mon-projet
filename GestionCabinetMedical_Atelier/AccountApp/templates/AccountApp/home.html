@@ -1,0 +1,18 @@
+{% extends 'AccountApp/base.html' %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy"><p class="eyebrow">Bienvenue au cabinet</p><h1>Un suivi simple.<br>Des soins bien organisés.</h1><p class="hero-description">Retrouvez les médecins, les patients et les rendez-vous du cabinet dans un espace commun.</p><div class="actions"><a class="button button-primary" href="{% url 'rdv_add' %}">Prendre un rendez-vous <span aria-hidden="true">→</span></a><a class="button button-secondary" href="{% url 'list_medecin' %}">Voir les médecins</a></div></div>
+    <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="medical-mark"><span></span><span></span></div><div class="visual-caption"><span class="status-dot"></span>Au service de votre santé</div></div>
+</section>
+<section class="stats-grid" aria-label="Le cabinet en chiffres">
+    <a href="{% url 'list_medecin' %}" class="stat-card"><span class="stat-label">Médecins</span><strong>{{ doctor_count }}</strong><span class="stat-note">L’équipe du cabinet <span aria-hidden="true">↗</span></span></a>
+    <a href="{% url 'list_patient' %}" class="stat-card"><span class="stat-label">Patients</span><strong>{{ patient_count }}</strong><span class="stat-note">Les dossiers patients <span aria-hidden="true">↗</span></span></a>
+    <a href="{% url 'list_rdv' %}" class="stat-card"><span class="stat-label">Rendez-vous</span><strong>{{ appointment_count }}</strong><span class="stat-note">Toutes les consultations <span aria-hidden="true">↗</span></span></a>
+    <a href="{% url 'list_rdv_status' status='en-attente' %}" class="stat-card"><span class="stat-label">En attente</span><strong>{{ pending_count }}</strong><span class="stat-note">À confirmer <span aria-hidden="true">↗</span></span></a>
+</section>
+<section class="panel">
+    <div class="section-heading"><div><p class="eyebrow">Le planning</p><h2>Prochains rendez-vous</h2></div><a class="text-link" href="{% url 'list_rdv' %}">Voir tout <span aria-hidden="true">→</span></a></div>
+    {% if upcoming_appointments %}<div class="table-scroll"><table><thead><tr><th>Date et heure</th><th>Patient</th><th>Médecin</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>{% for appointment in upcoming_appointments %}<tr><td><strong>{{ appointment.appointment_date|date:'d M Y' }}</strong><small>{{ appointment.appointment_date|date:'H:i' }} · {{ appointment.duration_minutes }} min</small></td><td>{{ appointment.patient }}</td><td>Dr {{ appointment.doctor }}</td><td><span class="badge badge-{{ appointment.status|lower }}">{{ appointment.get_status_display }}</span></td><td class="table-action"><a href="{% url 'rdv_details' pk=appointment.pk %}">Détails <span aria-hidden="true">→</span></a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon" aria-hidden="true">＋</div><h3>Le planning est libre</h3><p>Ajoutez un rendez-vous pour organiser les prochaines consultations.</p><a class="button button-primary" href="{% url 'rdv_add' %}">Créer un rendez-vous</a></div>{% endif %}
+</section>
+{% endblock %}

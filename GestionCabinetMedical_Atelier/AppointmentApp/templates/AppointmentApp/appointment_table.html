@@ -1,0 +1,21 @@
+<div class="panel table-scroll"><table>
+  <thead><tr><th scope="col">Date et heure</th><th scope="col">Médecin</th>{% if not patient %}<th scope="col">Patient</th>{% endif %}<th scope="col">Durée</th><th scope="col">Statut</th><th scope="col">Actions</th></tr></thead>
+  <tbody>{% for rdv in appointments %}<tr>
+    <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+    <td>{{ rdv.doctor }}</td>{% if not patient %}<td>{{ rdv.patient }}</td>{% endif %}
+    <td>{{ rdv.duration_minutes }} min</td>
+    <td><span class="badge {% if rdv.status == 'PENDING' %}badge-pending{% elif rdv.status == 'CONFIRMED' %}badge-confirmed{% else %}badge-cancelled{% endif %}">{{ rdv.get_status_display }}</span></td>
+    <td><div class="page-actions">
+    {% if patient %}
+      <a class="button button-secondary button-small" href="{% url 'detail_rdv' patient.pk rdv.pk %}">Détails</a>
+      {% if rdv.status == 'PENDING' %}<a class="button button-secondary button-small" href="{% url 'update_rdv' patient.pk rdv.pk %}">Modifier</a>{% endif %}
+      <form method="post" action="{% url 'annuler_rdv' patient.pk rdv.pk %}">{% csrf_token %}<button class="button button-secondary button-small" type="submit" {% if rdv.status == 'CANCELLED' %}disabled{% endif %}>Annuler</button></form>
+      <a class="button button-danger button-small" href="{% url 'delete_rdv' patient.pk rdv.pk %}">Supprimer</a>
+    {% else %}
+      <a class="button button-secondary button-small" href="{% url 'rdv_details' rdv.pk %}">Détails</a>
+      <a class="button button-secondary button-small" href="{% url 'rdv_edit' rdv.pk %}">Modifier</a>
+      <a class="button button-danger button-small" href="{% url 'rdv_delete' rdv.pk %}">Supprimer</a>
+    {% endif %}
+    </div></td>
+  </tr>{% empty %}<tr><td colspan="6"><div class="empty-state">Aucun rendez-vous pour le moment.</div></td></tr>{% endfor %}</tbody>
+</table></div>

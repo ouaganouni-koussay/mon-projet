@@ -1,0 +1,12 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Rendez-vous | Cabinet médical{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Le planning du cabinet</p><h1>Rendez-vous{% if status_label %} : {{ status_label }}{% endif %}</h1><p>{{ appointments|length }} rendez-vous au planning, par ordre chronologique.</p></div><a class="button button-primary" href="{% url 'rdv_add' %}">Ajouter un rendez-vous</a></div>
+<nav class="filter-bar" aria-label="Filtrer les rendez-vous">
+  <a class="filter-link" href="{% url 'list_rdv' %}">Tous</a>
+  <a class="filter-link" href="{% url 'list_rdv_status' 'en-attente' %}">En attente</a>
+  <a class="filter-link" href="{% url 'list_rdv_status' 'confirme' %}">Confirmés</a>
+  <a class="filter-link" href="{% url 'list_rdv_status' 'annule' %}">Annulés</a>
+</nav>
+{% include "AppointmentApp/appointment_table.html" %}
+{% endblock %}

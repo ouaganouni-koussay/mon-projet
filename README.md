@@ -1,92 +1,93 @@
-# Gestion des rendez-vous d’un cabinet médical
+# Ateliers Django : cabinet médical et catalogue
 
-Projet de l’atelier Django « Models & Migrations ». La configuration porte le nom `monprojet`, comme sur les captures du cours. Les applications métier sont `AccountApp` et `AppointmentApp`.
+Deux projets pédagogiques sont disponibles dans ce dépôt. Ils utilisent Django 5.2 LTS et des bases SQLite distinctes.
 
-La page d’accueil `/` fonctionne et donne accès à l’administration. L’administration permet de créer, rechercher, modifier et supprimer les spécialités, médecins, patients et rendez-vous. Les interfaces publiques de réservation et l’API REST correspondent aux ateliers suivants et ne sont pas incluses ici.
+| Atelier | Configuration | Accès local |
+| --- | --- | --- |
+| Cabinet médical — étude de cas CRUD Final | `GestionCabinetMedical_Atelier/GestionCabinetMedical` | http://127.0.0.1:8000/ |
+| Catalogue — TP Django Admin des captures | `monprojet`, application `catalog` à la racine | http://127.0.0.1:8001/ |
 
-## Démarrage sous Windows PowerShell
+## Démarrer dans VS Code
 
-Prérequis du cours : Python 3.12. Ouvrir un terminal dans ce dossier, à côté de `manage.py`.
+Ouvrir le dossier `mon-projet` dans VS Code.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
-```
+- **Ctrl + Maj + B** : démarrer le cabinet médical.
+- **Terminal > Exécuter la tâche > Catalogue : démarrer** : démarrer le catalogue.
+- Les tâches « Cabinet médical : tests » et « Catalogue : tests » vérifient chaque atelier sur une base temporaire.
 
-Le script crée `.venv`, installe Django, vérifie la configuration et applique les migrations. Sur une base neuve, il demande de créer le compte administrateur avant de lancer le serveur. Le mot de passe saisi est invisible ; c’est normal.
+Ces tâches utilisent l’environnement Python 3.12 du cabinet pour les deux projets. Aucun changement de politique PowerShell ni activation n’est nécessaire.
 
-- Accueil : http://127.0.0.1:8001/
-- Administration : http://127.0.0.1:8001/admin/
+## Installation après extraction de l’archive
 
-Le compte administrateur se connecte avec son **nom d’utilisateur** et son mot de passe. Aucun compte ni mot de passe réel n’est publié dans ce dépôt. Arrêter le serveur avec Ctrl+C. Pour choisir un autre port : `powershell -ExecutionPolicy Bypass -File .\start.ps1 -Port 8002`.
-
-## Commandes une par une
-
-Ces commandes utilisent directement l’exécutable Python du projet : aucune activation de l’environnement n’est nécessaire.
+Depuis ce dossier, à côté du `manage.py` racine :
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe manage.py check
-.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py showmigrations AccountApp AppointmentApp
-.\.venv\Scripts\python.exe manage.py createsuperuser
-.\.venv\Scripts\python.exe manage.py test AccountApp AppointmentApp
-.\.venv\Scripts\python.exe manage.py runserver 8001
+py -3.12 -m venv GestionCabinetMedical_Atelier\env
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe -m pip install -r .\GestionCabinetMedical_Atelier\requirements.txt
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py migrate
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py migrate
 ```
 
-Les migrations initiales sont déjà versionnées. `migrate` doit afficher `[X]` devant celles des deux applications dans `showmigrations`. Après une modification des modèles, utiliser `manage.py makemigrations AccountApp AppointmentApp`, puis `manage.py migrate`.
+## Cabinet médical
 
-Avec uv, les mêmes commandes sont disponibles sous la forme `uv run python manage.py check`, `uv run python manage.py migrate`, etc. `pyproject.toml` décrit la dépendance Django.
+Le cabinet comprend les modèles et migrations, Django Admin, les vues fonctionnelles et génériques, les formulaires, les gabarits du Front-Office et l’API REST avec Django REST Framework.
 
-## Modèles de l’atelier
-
-| Modèle | Champs et relations |
-| --- | --- |
-| `User` | Hérite de `AbstractUser` sans ajouter de champ |
-| `Specialty` | Nom de spécialité |
-| `Doctor(User)` | Inscription unique de 6 caractères, téléphone de 8 chiffres, relation many-to-many avec les spécialités |
-| `Patient(User)` | CIN unique de 8 chiffres, téléphone de 8 chiffres, date de naissance strictement passée |
-| `Appointment` | Médecin, patient, motif, date et heure, durée par défaut de 30 minutes, statut, ordonnance PDF facultative et horodatages |
-
-Les champs `username`, `password`, `email`, `first_name` et `last_name` sont hérités. `Doctor` et `Patient` utilisent l’héritage multi-tables avec un lien `user_ptr` vers `User`. Les rendez-vous utilisent deux `ForeignKey` avec `CASCADE`. Seule la relation médecin-spécialités est un `ManyToManyField`.
-
-## Configuration, comme en cours
-
-Dans `monprojet/settings.py` :
-
-```python
-AUTH_USER_MODEL = "AccountApp.User"
-MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+```powershell
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py seed_demo --password "CHOISIR_UN_MOT_DE_PASSE"
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py createsuperuser
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py runserver 127.0.0.1:8000
 ```
 
-Les deux applications sont présentes dans `INSTALLED_APPS`. La base locale s’appelle `koussay3A12.sqlite3` ; le nom peut être adapté à la classe. La langue est le français et le fuseau est `Africa/Tunis`. Le routage passe par `monprojet/urls.py`, puis `AppointmentApp/urls.py` pour l’accueil.
+`seed_demo` crée 5 spécialités, 5 médecins, 5 patients, 10 rendez-vous fictifs et le groupe `Secrétaires`. Une relance conserve les données et les mots de passe existants.
 
-Il faut déclarer le modèle utilisateur personnalisé avant la première migration d’une nouvelle base. Ce projet dispose déjà de ses migrations initiales ; ne pas le superposer à la base d’un autre projet utilisant `auth.User`.
+- Accueil : http://127.0.0.1:8000/
+- Médecins : http://127.0.0.1:8000/medecins/
+- Patients : http://127.0.0.1:8000/patients/
+- Rendez-vous : http://127.0.0.1:8000/rdv/
+- Administration : http://127.0.0.1:8000/admin/
+- API REST : http://127.0.0.1:8000/api/ ; [contrat et permissions](GestionCabinetMedical_Atelier/API.md).
 
-## Règles vérifiées
+La [notice détaillée](GestionCabinetMedical_Atelier/README.md) donne la correspondance avec les parties I–V du PDF et les défis des captures. L’admin médecin inclut le total des minutes de rendez-vous confirmés du jour local, calculé sans requête supplémentaire par ligne.
 
-- Une date de naissance égale à aujourd’hui ou future est refusée.
-- Un rendez-vous doit être futur à sa création ou lorsqu’on change sa date. Son statut peut être modifié lorsqu’il est passé, si sa date reste inchangée.
-- Deux rendez-vous du même médecin au même instant sont interdits, y compris au niveau de la base de données.
-- Plusieurs rendez-vous entre le même médecin et le même patient sont permis.
-- La CIN et le numéro d’inscription sont accessibles à la création puis en lecture seule dans l’administration.
-- Les mots de passe créés dans l’administration sont hachés.
-- L’ordonnance est facultative et son extension doit être `.pdf`.
+## TP catalogue : modèle, administration et permissions
 
-`full_clean()` et les formulaires exécutent les validations ; `save()` seul ne les exécute pas. La contrainte d’unicité contrôle le même instant, pas le chevauchement des durées. La vérification PDF porte sur l’extension. Les médias sont servis directement uniquement pendant le développement, selon le mécanisme du cours ; les ordonnances réelles exigent un téléchargement avec contrôle d’accès avant un déploiement.
+Le modèle `Product` contient `name`, `description`, `price`, `quantity`, `is_available` et `created_at`. Son nom est affiché grâce à `__str__()`.
 
-## Vérification pratique
+`ProductAdmin` utilise `@admin.register`, plusieurs colonnes, une colonne calculée de valeur du stock, des filtres date/disponibilité, la recherche par nom/description, le tri par nom et des sections de formulaire. `created_at` reste en lecture seule. Les actions de disponibilité utilisent `queryset.update()`, indiquent le nombre de produits traités et exigent la permission de modification.
 
-Dans l’administration : créer d’abord une spécialité, puis un médecin et un patient. Créer ensuite un rendez-vous futur et essayer de saisir un second rendez-vous pour le même médecin au même instant : une erreur de validation doit apparaître.
+```powershell
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py seed_catalog_demo
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py createsuperuser
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py runserver 127.0.0.1:8001
+```
 
-Les tests couvrent les modèles, les mots de passe, les relations, les formats, les dates, les contraintes d’unicité et les opérations dans l’administration. Le workflow GitHub exécute aussi les vérifications et les tests sur Python 3.12.
+La commande de démonstration crée 10 produits fictifs et le groupe `Gestionnaires Catalogue` avec les permissions de consultation, ajout, modification et suppression de Product. Pour créer aussi un compte équipe sans privilège superutilisateur :
 
-Les environnements virtuels, bases SQLite, médias et comptes locaux sont exclus de Git. Le dépôt contient uniquement le code et les migrations. Pour un déploiement, configurer `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS` et éventuellement `DJANGO_DB_PATH`.
+```powershell
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py seed_catalog_demo --create-manager --password "CHOISIR_UN_MOT_DE_PASSE"
+```
 
-## Références
+Le compte est `gestionnaire_catalogue`. Les comptes déjà présents et leurs mots de passe sont conservés. Les comptes et mots de passe réels ne sont jamais intégrés à l’archive du code.
 
-- Atelier fourni : `Atelier_Django_Models_Migrations.docx`.
-- [Modèle utilisateur personnalisé](https://docs.djangoproject.com/en/5.2/topics/auth/customizing/).
-- [Validation des modèles](https://docs.djangoproject.com/en/5.2/ref/models/instances/#validating-objects).
+- Accueil du catalogue : http://127.0.0.1:8001/
+- Gestion des produits : http://127.0.0.1:8001/admin/catalog/product/
+- Groupes et utilisateurs : http://127.0.0.1:8001/admin/
+
+Parcours : ajouter un produit, modifier son prix, rechercher un nom, filtrer la disponibilité ou la date, trier les colonnes, exécuter une action en masse et consulter la confirmation de suppression. Comparer ensuite les accès du superutilisateur, du gestionnaire et d’un compte équipe sans permissions.
+
+Le script `start.ps1` reste disponible pour préparer un environnement racine `.venv` et lancer ce catalogue sur 8001.
+
+## Vérifications
+
+```powershell
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py check
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py makemigrations --check --dry-run
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py test AccountApp AppointmentApp
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py check
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py makemigrations --check --dry-run
+.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py test catalog
+```
+
+GitHub Actions vérifie les deux projets sur Python 3.12. Les tests utilisent des bases temporaires. La base du cabinet est `GestionCabinetMedical_Atelier/koussay3A12.sqlite3` ; celle du catalogue est `db.sqlite3`. **Ctrl + C** arrête chaque serveur.
+
+Les anciens dossiers `AccountApp/` et `AppointmentApp/` à la racine et `GestionCabinetMedical_Atelier/CabinetMedicalAtelier/` sont conservés dans le dépôt, mais ne sont pas les applications exécutées. Les environnements, bases locales, médias et accès personnels sont exclus de Git et de l’archive. Le rendu sert à la démonstration locale avec données fictives.

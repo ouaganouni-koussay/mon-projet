@@ -1,0 +1,8 @@
+{% extends 'AccountApp/base.html' %}
+{% block title %}Médecins{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">L’équipe médicale</p><h1>Nos médecins</h1><p>Consultez leurs spécialités et retrouvez leurs rendez-vous.</p></div><span class="count-pill">{{ doctors|length }} médecin{{ doctors|length|pluralize }}</span></div>
+<div class="doctor-grid">
+{% for doctor in doctors %}<article class="doctor-card"><div class="doctor-card-top"><div class="avatar" aria-hidden="true">{{ doctor.first_name|default:doctor.username|slice:':1'|upper }}{{ doctor.last_name|slice:':1'|upper }}</div><span class="card-kicker">Médecin</span></div><h2>Dr {{ doctor }}</h2><p class="muted username">@{{ doctor.username }}</p><div class="specialties">{% for specialty in doctor.specialties.all %}<span class="specialty-tag">{{ specialty.name }}</span>{% empty %}<span class="muted">Spécialité non renseignée</span>{% endfor %}</div><dl class="card-data"><div><dt>Téléphone</dt><dd>{{ doctor.phone }}</dd></div><div><dt>Inscription</dt><dd>{{ doctor.license_number }}</dd></div></dl><a class="card-link" href="{% url 'detail_medecin' doctor_id=doctor.pk %}">Voir la fiche et le planning <span aria-hidden="true">→</span></a></article>{% empty %}<div class="panel empty-state full-width"><div class="empty-icon" aria-hidden="true">＋</div><h2>Aucun médecin enregistré</h2><p>Ajoutez les médecins du cabinet depuis l’administration.</p><a href="{% url 'admin:AccountApp_doctor_add' %}" class="button button-primary">Ajouter un médecin</a></div>{% endfor %}
+</div>
+{% endblock %}

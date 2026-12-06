@@ -1,4 +1,4 @@
-.venv/
+.venv*/
 env/
 venv/
 __pycache__/
@@ -12,3 +12,4 @@ staticfiles/
 .vscode/
 .idea/
 verification.json
+ACCES_LOCAL.txt

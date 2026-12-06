@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cabinet médical{% endblock %} | Cabinet Horizon</title>
+    <link rel="stylesheet" href="{% static 'AccountApp/style.css' %}">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu</a>
+    {% include 'AccountApp/header.html' %}
+    <main id="main-content" class="container main-content">
+        {% if messages %}
+        <div class="messages" role="status">
+            {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer"><div class="container footer-inner"><span>Cabinet Horizon</span><span>Atelier Django · Gestion des rendez-vous</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Détails du rendez-vous | Cabinet médical{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Consultation #{{ rdv.pk }}</p><h1>Détails du rendez-vous</h1><p>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</p></div><span class="badge {% if rdv.status == 'PENDING' %}badge-pending{% elif rdv.status == 'CONFIRMED' %}badge-confirmed{% else %}badge-cancelled{% endif %}">{{ rdv.get_status_display }}</span></div>
+<div class="detail-grid"><section class="panel panel-body"><h2>La consultation</h2><dl class="detail-list"><div><dt>Médecin</dt><dd><a href="{% url 'detail_medecin' rdv.doctor.pk %}">{{ rdv.doctor }}</a></dd></div><div><dt>Patient</dt><dd>{{ rdv.patient }}</dd></div><div><dt>Durée</dt><dd>{{ rdv.duration_minutes }} minutes</dd></div><div><dt>Créé le</dt><dd>{{ rdv.created_at|date:"d/m/Y H:i" }}</dd></div><div><dt>Mis à jour le</dt><dd>{{ rdv.updated_at|date:"d/m/Y H:i" }}</dd></div></dl></section><section class="panel panel-body"><h2>Dossier</h2><h3>Motif</h3>{{ rdv.reason|linebreaks }}<h3>Ordonnance</h3>{% if rdv.prescription %}<a class="button button-secondary" href="{{ rdv.prescription.url }}">Consulter l’ordonnance PDF</a>{% else %}<p>Aucune ordonnance</p>{% endif %}</section></div>
+<p class="page-actions">{% if patient %}<a class="button button-secondary" href="{% url 'mes_rdv' patient.pk %}">Retour à mes rendez-vous</a>{% else %}<a class="button button-secondary" href="{% url 'list_rdv' %}">Retour au planning</a>{% endif %}</p>
+{% endblock %}

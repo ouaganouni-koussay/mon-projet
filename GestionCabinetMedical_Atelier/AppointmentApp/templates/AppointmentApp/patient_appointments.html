@@ -1,0 +1,7 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Mes rendez-vous | {{ patient }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Espace patient</p><h1>Mes rendez-vous</h1><p>{{ patient }} · {{ appointments|length }} rendez-vous</p></div><a class="button button-primary" href="{% url 'prendre_rdv' patient.pk %}">Prendre rendez-vous</a></div>
+{% include "AppointmentApp/appointment_table.html" %}
+<p class="page-actions"><a class="button button-secondary" href="{% url 'list_patient' %}">Retour aux patients</a></p>
+{% endblock %}

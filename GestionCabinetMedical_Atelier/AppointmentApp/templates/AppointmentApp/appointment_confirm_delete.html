@@ -1,0 +1,7 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Supprimer le rendez-vous | Cabinet médical{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Confirmation</p><h1>Supprimer le rendez-vous</h1></div></div>
+<section class="panel form-panel panel-body"><p>Voulez-vous supprimer le rendez-vous de <strong>{{ rdv.patient }}</strong> avec <strong>{{ rdv.doctor }}</strong>, le {{ rdv.appointment_date|date:"d/m/Y H:i" }} ?</p><p>Cette opération supprimera le rendez-vous du planning.</p>
+<form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-danger" type="submit">Confirmer la suppression</button>{% if patient %}<a class="button button-secondary" href="{% url 'mes_rdv' patient.pk %}">Conserver le rendez-vous</a>{% else %}<a class="button button-secondary" href="{% url 'list_rdv' %}">Conserver le rendez-vous</a>{% endif %}</div></form></section>
+{% endblock %}
