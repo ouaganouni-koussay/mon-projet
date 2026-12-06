@@ -4,34 +4,34 @@ permissions:
   contents: read
 jobs:
   tests:
+    name: ${{ matrix.project }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: Cabinet médical
+            directory: projects/GestionCabinetMedical
+            test_labels: AccountApp AppointmentApp
+          - project: Catalogue
+            directory: projects/monprojet
+            test_labels: catalog
     defaults:
       run:
-        working-directory: GestionCabinetMedical_Atelier
+        working-directory: ${{ matrix.directory }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Installer les dépendances de l'atelier
+      - name: Installer les dépendances communes
+        working-directory: .
         run: python -m pip install -r requirements.txt
-      - name: Vérifier la configuration de l'atelier
+      - name: Vérifier la configuration Django
         run: python manage.py check
       - name: Vérifier les migrations versionnées
         run: python manage.py makemigrations --check --dry-run
       - name: Appliquer les migrations sur une base neuve
         run: python manage.py migrate --noinput
-      - name: Tester les modèles, l'administration, le Front-Office et l'API
-        run: python manage.py test AccountApp AppointmentApp
-      - name: Vérifier l'exercice catalog conservé à la racine
-        working-directory: .
-        run: python manage.py check
-      - name: Vérifier les migrations du catalogue
-        working-directory: .
-        run: python manage.py makemigrations --check --dry-run
-      - name: Appliquer les migrations du catalogue
-        working-directory: .
-        run: python manage.py migrate --noinput
-      - name: Tester le TP catalogue et ses permissions
-        working-directory: .
-        run: python manage.py test catalog
+      - name: Exécuter les tests du projet
+        run: python manage.py test ${{ matrix.test_labels }}

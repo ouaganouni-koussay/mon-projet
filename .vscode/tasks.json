@@ -4,14 +4,14 @@
     {
       "label": "Cabinet médical : démarrer",
       "type": "process",
-      "command": "${workspaceFolder}/GestionCabinetMedical_Atelier/env/Scripts/python.exe",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": [
         "manage.py",
         "runserver",
         "127.0.0.1:8000"
       ],
       "options": {
-        "cwd": "${workspaceFolder}/GestionCabinetMedical_Atelier"
+        "cwd": "${workspaceFolder}/projects/GestionCabinetMedical"
       },
       "group": {
         "kind": "build",
@@ -27,7 +27,7 @@
     {
       "label": "Cabinet médical : tests",
       "type": "process",
-      "command": "${workspaceFolder}/GestionCabinetMedical_Atelier/env/Scripts/python.exe",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": [
         "manage.py",
         "test",
@@ -35,38 +35,35 @@
         "AppointmentApp"
       ],
       "options": {
-        "cwd": "${workspaceFolder}/GestionCabinetMedical_Atelier"
+        "cwd": "${workspaceFolder}/projects/GestionCabinetMedical"
       },
-      "group": {
-        "kind": "test",
-        "isDefault": true
-      },
+      "group": "test",
       "problemMatcher": []
     },
     {
       "label": "Cabinet médical : migrations",
       "type": "process",
-      "command": "${workspaceFolder}/GestionCabinetMedical_Atelier/env/Scripts/python.exe",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": [
         "manage.py",
         "migrate"
       ],
       "options": {
-        "cwd": "${workspaceFolder}/GestionCabinetMedical_Atelier"
+        "cwd": "${workspaceFolder}/projects/GestionCabinetMedical"
       },
       "problemMatcher": []
     },
     {
       "label": "Catalogue : démarrer",
       "type": "process",
-      "command": "${workspaceFolder}/GestionCabinetMedical_Atelier/env/Scripts/python.exe",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": [
         "manage.py",
         "runserver",
         "127.0.0.1:8001"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/projects/monprojet"
       },
       "isBackground": true,
       "problemMatcher": [],
@@ -78,29 +75,68 @@
     {
       "label": "Catalogue : tests",
       "type": "process",
-      "command": "${workspaceFolder}/GestionCabinetMedical_Atelier/env/Scripts/python.exe",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": [
         "manage.py",
         "test",
         "catalog"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/projects/monprojet"
       },
+      "group": "test",
       "problemMatcher": []
     },
     {
       "label": "Catalogue : migrations",
       "type": "process",
-      "command": "${workspaceFolder}/GestionCabinetMedical_Atelier/env/Scripts/python.exe",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": [
         "manage.py",
         "migrate"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/projects/monprojet"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Préparer les ateliers",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-File",
+        "${workspaceFolder}/scripts/setup.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Vérifier tous les ateliers",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-File",
+        "${workspaceFolder}/scripts/check.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
     }
   ]
 }

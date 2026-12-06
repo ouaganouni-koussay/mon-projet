@@ -53,10 +53,10 @@ Une nouvelle date doit être future. Modifier uniquement le motif, le statut ou 
 
 ## Vérification locale
 
-Depuis le dossier contenant `manage.py` :
+Depuis la racine du dépôt :
 
 ```powershell
-.\env\Scripts\python.exe manage.py test AppointmentApp.test_api
+.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py test AppointmentApp.test_api
 ```
 
 Ces tests utilisent le client Django REST Framework et une base temporaire. Ils vérifient le contrat local, les droits, le CSRF, la validation, le CRUD et l’absence de modification sur une requête refusée. Ils ne constituent pas un essai sur un service déployé.

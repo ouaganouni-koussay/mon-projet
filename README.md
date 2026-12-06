@@ -1,93 +1,73 @@
 # Ateliers Django : cabinet médical et catalogue
 
-Deux projets pédagogiques sont disponibles dans ce dépôt. Ils utilisent Django 5.2 LTS et des bases SQLite distinctes.
+Ce dépôt regroupe deux projets indépendants utilisant Python 3.12, Django 5.2 LTS et SQLite. Leurs noms d’origine, leurs applications et leurs modèles sont conservés.
 
-| Atelier | Configuration | Accès local |
-| --- | --- | --- |
-| Cabinet médical — étude de cas CRUD Final | `GestionCabinetMedical_Atelier/GestionCabinetMedical` | http://127.0.0.1:8000/ |
-| Catalogue — TP Django Admin des captures | `monprojet`, application `catalog` à la racine | http://127.0.0.1:8001/ |
+| Projet | Dossier | Rôle | Port |
+| --- | --- | --- | --- |
+| `GestionCabinetMedical` | [`projects/GestionCabinetMedical`](projects/GestionCabinetMedical/README.md) | Étude de cas : modèles, administration, rendez-vous, formulaires et API REST | 8000 |
+| `monprojet` | [`projects/monprojet`](projects/monprojet/README.md) | TP catalogue : `Product`, Django Admin et permissions | 8001 |
 
-## Démarrer dans VS Code
+## Démarrage
 
-Ouvrir le dossier `mon-projet` dans VS Code.
-
-- **Ctrl + Maj + B** : démarrer le cabinet médical.
-- **Terminal > Exécuter la tâche > Catalogue : démarrer** : démarrer le catalogue.
-- Les tâches « Cabinet médical : tests » et « Catalogue : tests » vérifient chaque atelier sur une base temporaire.
-
-Ces tâches utilisent l’environnement Python 3.12 du cabinet pour les deux projets. Aucun changement de politique PowerShell ni activation n’est nécessaire.
-
-## Installation après extraction de l’archive
-
-Depuis ce dossier, à côté du `manage.py` racine :
+Depuis la racine de ce dépôt :
 
 ```powershell
-py -3.12 -m venv GestionCabinetMedical_Atelier\env
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe -m pip install -r .\GestionCabinetMedical_Atelier\requirements.txt
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py migrate
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py migrate
+powershell -File .\scripts\setup.ps1
+powershell -File .\scripts\start.ps1 -Project GestionCabinetMedical
 ```
 
-## Cabinet médical
-
-Le cabinet comprend les modèles et migrations, Django Admin, les vues fonctionnelles et génériques, les formulaires, les gabarits du Front-Office et l’API REST avec Django REST Framework.
+Ouvrir [le cabinet médical](http://127.0.0.1:8000/). Pour démarrer le catalogue dans un autre terminal :
 
 ```powershell
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py seed_demo --password "CHOISIR_UN_MOT_DE_PASSE"
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py createsuperuser
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py runserver 127.0.0.1:8000
+powershell -File .\scripts\start.ps1 -Project monprojet
 ```
 
-`seed_demo` crée 5 spécialités, 5 médecins, 5 patients, 10 rendez-vous fictifs et le groupe `Secrétaires`. Une relance conserve les données et les mots de passe existants.
+Ouvrir [le catalogue](http://127.0.0.1:8001/). **Ctrl + C** arrête le serveur du terminal concerné. L’option `-Port` permet de choisir un autre port.
 
-- Accueil : http://127.0.0.1:8000/
-- Médecins : http://127.0.0.1:8000/medecins/
-- Patients : http://127.0.0.1:8000/patients/
-- Rendez-vous : http://127.0.0.1:8000/rdv/
-- Administration : http://127.0.0.1:8000/admin/
-- API REST : http://127.0.0.1:8000/api/ ; [contrat et permissions](GestionCabinetMedical_Atelier/API.md).
+`setup.ps1` prépare l’environnement partagé `.venv`, installe les dépendances et applique les migrations des deux projets. La création des comptes et des données fictives se fait explicitement avec les commandes des notices de chaque projet.
 
-La [notice détaillée](GestionCabinetMedical_Atelier/README.md) donne la correspondance avec les parties I–V du PDF et les défis des captures. L’admin médecin inclut le total des minutes de rendez-vous confirmés du jour local, calculé sans requête supplémentaire par ligne.
+## Organisation
 
-## TP catalogue : modèle, administration et permissions
+```text
+mon-projet/
+├── projects/
+│   ├── GestionCabinetMedical/
+│   │   ├── AccountApp/
+│   │   ├── AppointmentApp/
+│   │   ├── GestionCabinetMedical/
+│   │   ├── manage.py
+│   │   ├── requirements.txt
+│   │   └── README.md
+│   └── monprojet/
+│       ├── catalog/
+│       ├── monprojet/
+│       ├── manage.py
+│       ├── requirements.txt
+│       └── README.md
+├── docs/
+├── scripts/
+├── .vscode/
+├── requirements.txt
+└── README.md
+```
 
-Le modèle `Product` contient `name`, `description`, `price`, `quantity`, `is_available` et `created_at`. Son nom est affiché grâce à `__str__()`.
+Chaque projet possède son `manage.py`, sa configuration et sa base `koussay3A12.sqlite3`, placée dans son propre dossier. Les dépendances sont installées dans `.venv` à la racine. Les bases SQLite, médias, environnements et accès personnels restent des données locales exclues du code livré.
 
-`ProductAdmin` utilise `@admin.register`, plusieurs colonnes, une colonne calculée de valeur du stock, des filtres date/disponibilité, la recherche par nom/description, le tri par nom et des sections de formulaire. `created_at` reste en lecture seule. Les actions de disponibilité utilisent `queryset.update()`, indiquent le nombre de produits traités et exigent la permission de modification.
+## Documentation et vérification
+
+| Document | Contenu |
+| --- | --- |
+| [Installation](docs/installation.md) | Préparation, commandes directes, comptes et données de démonstration |
+| [Architecture](docs/architecture.md) | Classement des dossiers, noms conservés, modèles et données locales |
+| [Validation](docs/validation.md) | Contrôles, suites de tests et parcours de vérification |
+| [Cabinet médical](projects/GestionCabinetMedical/README.md) | Correspondance avec le PDF, routes et règles métier |
+| [Catalogue](projects/monprojet/README.md) | Modèle `Product`, administration et gestionnaire |
+| [Contrat API](docs/API.md) | Ressources REST, authentification, permissions et exemples |
+
+Pour contrôler les deux projets :
 
 ```powershell
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py seed_catalog_demo
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py createsuperuser
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py runserver 127.0.0.1:8001
+powershell -File .\scripts\check.ps1
 ```
 
-La commande de démonstration crée 10 produits fictifs et le groupe `Gestionnaires Catalogue` avec les permissions de consultation, ajout, modification et suppression de Product. Pour créer aussi un compte équipe sans privilège superutilisateur :
-
-```powershell
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py seed_catalog_demo --create-manager --password "CHOISIR_UN_MOT_DE_PASSE"
-```
-
-Le compte est `gestionnaire_catalogue`. Les comptes déjà présents et leurs mots de passe sont conservés. Les comptes et mots de passe réels ne sont jamais intégrés à l’archive du code.
-
-- Accueil du catalogue : http://127.0.0.1:8001/
-- Gestion des produits : http://127.0.0.1:8001/admin/catalog/product/
-- Groupes et utilisateurs : http://127.0.0.1:8001/admin/
-
-Parcours : ajouter un produit, modifier son prix, rechercher un nom, filtrer la disponibilité ou la date, trier les colonnes, exécuter une action en masse et consulter la confirmation de suppression. Comparer ensuite les accès du superutilisateur, du gestionnaire et d’un compte équipe sans permissions.
-
-Le script `start.ps1` reste disponible pour préparer un environnement racine `.venv` et lancer ce catalogue sur 8001.
-
-## Vérifications
-
-```powershell
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py check
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py makemigrations --check --dry-run
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe .\GestionCabinetMedical_Atelier\manage.py test AccountApp AppointmentApp
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py check
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py makemigrations --check --dry-run
-.\GestionCabinetMedical_Atelier\env\Scripts\python.exe manage.py test catalog
-```
-
-GitHub Actions vérifie les deux projets sur Python 3.12. Les tests utilisent des bases temporaires. La base du cabinet est `GestionCabinetMedical_Atelier/koussay3A12.sqlite3` ; celle du catalogue est `db.sqlite3`. **Ctrl + C** arrête chaque serveur.
-
-Les applications médicales se trouvent dans `GestionCabinetMedical_Atelier/` ; le catalogue utilise `catalog/` et `monprojet/` à la racine. Les environnements, bases locales, médias et accès personnels sont exclus de Git et de l’archive. Le rendu sert à la démonstration locale avec données fictives.
+Les tests utilisent des bases temporaires. Dans VS Code, ouvrir ce dossier `mon-projet` ; les tâches de démarrage, migrations et tests ciblent les projets classés dans `projects/`.
