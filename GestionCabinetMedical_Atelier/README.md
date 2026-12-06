@@ -92,8 +92,8 @@ Les validations sont exécutées par ModelForm, l’admin et full_clean(), pas p
 .\env\Scripts\python.exe manage.py test AccountApp AppointmentApp
 ```
 
-Les tests utilisent une base temporaire. Ils couvrent modèles, admin, permissions, données de démonstration, vues, CRUD, appartenance au patient, CSRF, dates, créneaux occupés et API. GitHub Actions exécute les contrôles dans ce dossier, puis vérifie séparément l’ancien exercice catalog de la racine.
+Les tests utilisent une base temporaire. Ils couvrent modèles, admin, permissions, données de démonstration, vues, CRUD, appartenance au patient, CSRF, dates, créneaux occupés et API. GitHub Actions exécute les contrôles dans ce dossier, puis vérifie séparément le projet catalogue de la racine.
 
 Le TP catalogue des nouvelles captures est réalisé séparément à la racine du dépôt, dans l’application `catalog`, sur le port 8001. Son modèle Product, son administration, ses dix produits fictifs et son groupe Gestionnaires Catalogue sont décrits dans la notice racine.
 
-Le dossier historique `CabinetMedicalAtelier/` n’est pas exécuté. Les environnements, bases, médias, accès personnels et caches ne sont pas inclus dans l’archive. Les comptes administrateurs déjà présents dans la base locale sont conservés.
+Les environnements, bases, médias, accès personnels et caches ne sont pas inclus dans l’archive. Les comptes administrateurs déjà présents dans la base locale sont conservés.

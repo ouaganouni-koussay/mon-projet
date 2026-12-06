@@ -90,4 +90,4 @@ Le script `start.ps1` reste disponible pour préparer un environnement racine `.
 
 GitHub Actions vérifie les deux projets sur Python 3.12. Les tests utilisent des bases temporaires. La base du cabinet est `GestionCabinetMedical_Atelier/koussay3A12.sqlite3` ; celle du catalogue est `db.sqlite3`. **Ctrl + C** arrête chaque serveur.
 
-Les anciens dossiers `AccountApp/` et `AppointmentApp/` à la racine et `GestionCabinetMedical_Atelier/CabinetMedicalAtelier/` sont conservés dans le dépôt, mais ne sont pas les applications exécutées. Les environnements, bases locales, médias et accès personnels sont exclus de Git et de l’archive. Le rendu sert à la démonstration locale avec données fictives.
+Les applications médicales se trouvent dans `GestionCabinetMedical_Atelier/` ; le catalogue utilise `catalog/` et `monprojet/` à la racine. Les environnements, bases locales, médias et accès personnels sont exclus de Git et de l’archive. Le rendu sert à la démonstration locale avec données fictives.
