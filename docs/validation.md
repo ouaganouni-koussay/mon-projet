@@ -1,20 +1,18 @@
-# Validation des ateliers
+# Validation du cabinet médical
 
-Les deux projets se vérifient indépendamment avec leur propre configuration Django. Les tests créent une base temporaire ; ils ne réutilisent pas les données de démonstration de la base locale.
+Les contrôles utilisent la configuration Django de `GestionCabinetMedical`. Les tests créent une base temporaire ; ils ne réutilisent pas les données fictives de la base locale.
 
-## Contrôle commun
+## Contrôle complet
 
-Depuis la racine :
+Depuis la racine du dépôt :
 
 ```powershell
 powershell -File .\scripts\check.ps1
 ```
 
-Le script exécute `check`, vérifie qu’aucune migration du code ne manque avec `makemigrations --check --dry-run`, puis lance les tests des deux projets. Il n’applique pas de migration à la base de travail. La préparation du schéma se fait avec `setup.ps1` ou `migrate`.
+Le script exécute `check`, vérifie qu’aucune migration du code ne manque avec `makemigrations --check --dry-run`, puis lance les tests du cabinet. Il n’applique pas de migration à la base de travail. La préparation du schéma se fait avec `setup.ps1` ou `migrate`.
 
-## Commandes par projet
-
-Cabinet médical :
+## Commandes directes
 
 ```powershell
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py check
@@ -23,26 +21,17 @@ Cabinet médical :
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py test AccountApp AppointmentApp
 ```
 
-Catalogue :
-
-```powershell
-.\.venv\Scripts\python.exe .\projects\monprojet\manage.py check
-.\.venv\Scripts\python.exe .\projects\monprojet\manage.py makemigrations --check --dry-run
-.\.venv\Scripts\python.exe .\projects\monprojet\manage.py test catalog
-```
-
 ## Couverture fonctionnelle
 
 | Domaine | Comportements vérifiés |
 | --- | --- |
-| Modèles du cabinet | Héritage utilisateur, relations, formats des identifiants, dates, ordonnance PDF et unicité médecin/instant |
+| Modèles | Héritage utilisateur, relations, formats des identifiants, dates, ordonnance PDF et unicité médecin/instant |
 | Administration | Formulaires, mots de passe, identifiants métier en lecture seule, inline patient, filtres, actions et permissions |
 | Colonne médecin | Minutes confirmées du jour local ; exclusion des autres jours et statuts |
 | Pages et routes | Vues fonctionnelles/génériques, gabarits, listes vides, tri, 404 et regex de statut |
 | CRUD patient | Patient fourni par l’URL, rendez-vous en attente seulement à la modification, absence de modification croisée, annulation POST et CSRF |
 | CRUD général | Création, modification, confirmation de suppression, validation de date et créneau occupé |
 | API REST | Session équipe, droits de consultation/modification/suppression, CSRF, validation et absence d’écriture après refus |
-| Catalogue | Modèle `Product`, CRUD Admin, recherche, filtres, tri, actions et gestion des permissions |
 | Démonstration | Données fictives, relance sans écrasement des données et conservation des comptes existants |
 
 Les tests API peuvent être lancés seuls :
@@ -51,9 +40,9 @@ Les tests API peuvent être lancés seuls :
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py test AppointmentApp.test_api
 ```
 
-Le workflow GitHub Actions exécute les contrôles et tests des deux projets sur Python 3.12. Les résultats de test décrivent le comportement local du code, sans constituer une vérification d’un déploiement externe.
+Le workflow GitHub Actions exécute les contrôles et tests du cabinet sur Python 3.12. Les résultats de test décrivent le comportement local du code, sans constituer une vérification d’un déploiement externe.
 
-## Parcours manuel du cabinet
+## Parcours manuel
 
 1. Ouvrir l’accueil, les médecins et les patients ; consulter les spécialités et les liens vers les rendez-vous.
 2. Prendre un rendez-vous pour un patient ; saisir ensuite une date passée ou un créneau déjà pris et observer l’erreur du formulaire.
@@ -64,12 +53,4 @@ Le workflow GitHub Actions exécute les contrôles et tests des deux projets sur
 7. Comparer le superutilisateur et `secretaire1` : le secrétariat peut ajouter/modifier les rendez-vous, sans supprimer.
 8. Ouvrir l’API avec une session autorisée et comparer les mêmes droits avec le [contrat API](API.md).
 
-## Parcours manuel du catalogue
-
-1. Créer puis modifier un produit dans l’admin ; vérifier ses sections Informations, Stock et Suivi.
-2. Rechercher un nom ou une description, filtrer la disponibilité ou la date et trier les colonnes.
-3. Sélectionner des produits et utiliser les actions de disponibilité ; vérifier le message indiquant le nombre de produits modifiés.
-4. Ouvrir la confirmation de suppression avant d’envoyer le POST.
-5. Comparer les accès du superutilisateur, d’un membre de `Gestionnaires Catalogue` et d’un compte équipe sans permission.
-
-Les noms et routes des ateliers sont conservés ; le classement des dossiers ne modifie pas ces parcours.
+Les noms et routes du cabinet médical sont conservés.

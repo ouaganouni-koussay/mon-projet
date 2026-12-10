@@ -1,2 +1,1 @@
 -r projects/GestionCabinetMedical/requirements.txt
--r projects/monprojet/requirements.txt

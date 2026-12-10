@@ -4,7 +4,7 @@ Projet Django de l’étude de cas **Etude de cas -CRUDFinal** : modèles, Back-
 
 ## Lancer et préparer les données
 
-L’installation commune se fait une fois depuis la racine du dépôt avec `scripts/setup.ps1` ; voir [la notice d’installation](../../docs/installation.md).
+L’installation du projet se fait une fois depuis la racine du dépôt avec `scripts/setup.ps1` ; voir [la notice d’installation](../../docs/installation.md).
 
 Depuis ce dossier `projects/GestionCabinetMedical`, les commandes directes sont :
 
@@ -24,7 +24,7 @@ Pour ajouter les données fictives et créer séparément son administrateur :
 
 `seed_demo` prépare 5 spécialités, 5 médecins, 5 patients, au moins 10 rendez-vous fictifs et `secretaire1` dans `Secrétaires`. Choisir son propre mot de passe initial. Une relance conserve les comptes, leurs mots de passe et les données existantes. Aucun compte n’est créé automatiquement par le script d’installation.
 
-La base est `koussay3A12.sqlite3` dans ce dossier. Elle reste distincte de la base du même nom utilisée par le catalogue. Les ordonnances locales se trouvent dans `media/prescriptions/`.
+La base est `koussay3A12.sqlite3` dans ce dossier. Les ordonnances locales se trouvent dans `media/prescriptions/`.
 
 ## Modèles et responsabilités
 
@@ -110,6 +110,4 @@ Depuis ce dossier :
 ..\..\.venv\Scripts\python.exe manage.py test AccountApp AppointmentApp
 ```
 
-Les tests utilisent une base temporaire et couvrent les modèles, l’admin, les permissions, la démonstration, les pages, le CRUD, l’appartenance au patient, le CSRF et l’API. Les commandes communes et les parcours manuels sont présentés dans [validation.md](../../docs/validation.md).
-
-Le TP `Product` se trouve dans le projet voisin [monprojet](../monprojet/README.md), exécuté par son propre `manage.py` sur le port 8001.
+Les tests utilisent une base temporaire et couvrent les modèles, l’admin, les permissions, la démonstration, les pages, le CRUD, l’appartenance au patient, le CSRF et l’API. Les contrôles et les parcours manuels sont présentés dans [validation.md](../../docs/validation.md).

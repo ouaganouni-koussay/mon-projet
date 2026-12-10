@@ -7,7 +7,7 @@ $projectPython = Join-Path $venvDirectory 'Scripts\python.exe'
 
 if (-not (Test-Path -LiteralPath $projectPython)) {
     if (-not (Get-Command py -ErrorAction SilentlyContinue)) {
-        throw 'Python 3.12 et le lanceur py sont requis pour preparer les ateliers.'
+        throw 'Python 3.12 et le lanceur py sont requis pour preparer le cabinet.'
     }
     & py -3.12 -m venv $venvDirectory
     if ($LASTEXITCODE -ne 0) { throw 'Creation de l environnement Python 3.12 impossible.' }
@@ -19,16 +19,13 @@ if ($LASTEXITCODE -ne 0) { throw 'Le dossier .venv doit utiliser Python 3.12.' }
 if ($LASTEXITCODE -ne 0) { throw 'Installation des dependances interrompue.' }
 
 if (-not $SkipMigrations) {
-    foreach ($projectName in @('GestionCabinetMedical', 'monprojet')) {
-        $projectDirectory = Join-Path $repositoryRoot "projects\$projectName"
-        Push-Location -LiteralPath $projectDirectory
-        try {
-            & $projectPython manage.py migrate --noinput
-            if ($LASTEXITCODE -ne 0) { throw "Migration interrompue pour $projectName." }
-        } finally { Pop-Location }
-    }
+    $projectDirectory = Join-Path $repositoryRoot 'projects\GestionCabinetMedical'
+    Push-Location -LiteralPath $projectDirectory
+    try {
+        & $projectPython manage.py migrate --noinput
+        if ($LASTEXITCODE -ne 0) { throw 'Migration interrompue pour GestionCabinetMedical.' }
+    } finally { Pop-Location }
 }
 
-Write-Host 'Preparation terminee : Python 3.12 commun dans .venv.'
-Write-Host 'Cabinet : scripts\start.ps1 -Project GestionCabinetMedical'
-Write-Host 'Catalogue : scripts\start.ps1 -Project monprojet'
+Write-Host 'Preparation terminee avec Python 3.12 dans .venv.'
+Write-Host 'Pour demarrer le cabinet, executez scripts\start.ps1.'

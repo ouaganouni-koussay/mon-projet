@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('GestionCabinetMedical', 'monprojet')]
+    [ValidateSet('GestionCabinetMedical')]
     [string]$Project = 'GestionCabinetMedical',
     [int]$Port = 0
 )
@@ -11,7 +11,7 @@ $projectDirectory = Join-Path $repositoryRoot "projects\$Project"
 if (-not (Test-Path -LiteralPath $projectPython)) {
     throw 'Executez scripts\setup.ps1 pour preparer .venv.'
 }
-if ($Port -eq 0) { $Port = if ($Project -eq 'GestionCabinetMedical') { 8000 } else { 8001 } }
+if ($Port -eq 0) { $Port = 8000 }
 if ($Port -lt 1024 -or $Port -gt 65535) { throw 'Le port doit etre compris entre 1024 et 65535.' }
 
 Push-Location -LiteralPath $projectDirectory

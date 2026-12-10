@@ -2,13 +2,13 @@
 
 Exécuter les commandes suivantes depuis la racine du dépôt `mon-projet`, sauf indication contraire. Python 3.12 doit être disponible via le lanceur Windows `py`.
 
-## Préparer les projets
+## Préparer le cabinet médical
 
 ```powershell
 powershell -File .\scripts\setup.ps1
 ```
 
-Le script crée ou réutilise `.venv`, installe les dépendances déclarées par les deux projets et applique leurs migrations. Il ne crée pas de compte ni de données de démonstration.
+Le script crée ou réutilise `.venv`, installe les dépendances du cabinet et applique ses migrations. Il ne crée pas de compte ni de données fictives.
 
 Les commandes directes équivalentes sont :
 
@@ -16,40 +16,33 @@ Les commandes directes équivalentes sont :
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py migrate
-.\.venv\Scripts\python.exe .\projects\monprojet\manage.py migrate
 ```
 
-Ces commandes utilisent explicitement l’interpréteur : l’activation de l’environnement n’est pas nécessaire.
+Ces commandes utilisent explicitement l’interpréteur : l’activation de l’environnement n’est pas nécessaire. La base locale est `projects/GestionCabinetMedical/koussay3A12.sqlite3`.
 
-## Démarrer les serveurs
+## Démarrer le serveur
 
 ```powershell
-powershell -File .\scripts\start.ps1 -Project GestionCabinetMedical
+powershell -File .\scripts\start.ps1
 ```
 
-Le cabinet est disponible sur [127.0.0.1:8000](http://127.0.0.1:8000/). Dans un autre terminal :
+Le cabinet est disponible sur [127.0.0.1:8000](http://127.0.0.1:8000/). Pour choisir un autre port :
 
 ```powershell
-powershell -File .\scripts\start.ps1 -Project monprojet
+powershell -File .\scripts\start.ps1 -Port 8002
 ```
 
-Le catalogue est disponible sur [127.0.0.1:8001](http://127.0.0.1:8001/). Pour choisir un autre port :
-
-```powershell
-powershell -File .\scripts\start.ps1 -Project GestionCabinetMedical -Port 8002
-```
-
-La commande directe du cabinet est :
+La commande directe est :
 
 ```powershell
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py runserver 127.0.0.1:8000
 ```
 
-Pour le catalogue, utiliser `projects\monprojet\manage.py` et le port 8001. **Ctrl + C** arrête le serveur concerné.
+**Ctrl + C** arrête le serveur.
 
 ## Comptes et données du cabinet
 
-Créer explicitement un superutilisateur dans la base du cabinet :
+Créer explicitement un superutilisateur :
 
 ```powershell
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py createsuperuser
@@ -69,27 +62,20 @@ Les permissions de `Secrétaires` autorisent la consultation des données métie
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py changepassword secretaire1
 ```
 
-## Comptes et données du catalogue
-
-```powershell
-.\.venv\Scripts\python.exe .\projects\monprojet\manage.py seed_catalog_demo
-.\.venv\Scripts\python.exe .\projects\monprojet\manage.py createsuperuser
-```
-
-La première commande prépare 10 produits fictifs et `Gestionnaires Catalogue`, sans créer d’utilisateur par défaut. Pour créer également un compte équipe sans privilège superutilisateur :
-
-```powershell
-.\.venv\Scripts\python.exe .\projects\monprojet\manage.py seed_catalog_demo --create-manager --username gestionnaire_catalogue --password "CHOISIR_UN_MOT_DE_PASSE"
-```
-
-Les comptes et valeurs de produits déjà présents sont conservés. Les deux projets utilisent des bases différentes : les comptes sont créés séparément.
-
 ## VS Code et vérifications
 
-Ouvrir la racine `mon-projet` dans VS Code. L’interpréteur partagé est `.venv/Scripts/python.exe`. Les tâches proposent le démarrage et les contrôles des deux projets.
+Ouvrir la racine `mon-projet` dans VS Code. L’interpréteur est `.venv/Scripts/python.exe`. Le menu **Terminal > Exécuter la tâche** propose :
+
+- `Cabinet médical : démarrer` ;
+- `Cabinet médical : migrations` ;
+- `Cabinet médical : tests` ;
+- `Préparer le cabinet médical` ;
+- `Vérifier le cabinet médical`.
+
+Pour lancer les contrôles depuis le terminal :
 
 ```powershell
 powershell -File .\scripts\check.ps1
 ```
 
-Le détail des garanties vérifiées et des parcours manuels figure dans [validation.md](validation.md). Les fonctionnalités de chaque atelier sont décrites dans les notices du [cabinet](../projects/GestionCabinetMedical/README.md) et du [catalogue](../projects/monprojet/README.md).
+Le détail des garanties vérifiées et des parcours manuels figure dans [validation.md](validation.md). Les fonctionnalités de l’atelier sont décrites dans [la notice du cabinet](../projects/GestionCabinetMedical/README.md).

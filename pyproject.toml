@@ -1,6 +1,6 @@
 [project]
 name = "mon-projet"
 version = "0.1.0"
-description = "Ateliers Django : cabinet médical et catalogue, organisés par projet"
+description = "Application Django de gestion d’un cabinet médical"
 requires-python = ">=3.12"
 dependencies = ["Django==5.2.19", "djangorestframework==3.16.1"]

@@ -54,54 +54,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Catalogue : démarrer",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
-      "args": [
-        "manage.py",
-        "runserver",
-        "127.0.0.1:8001"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}/projects/monprojet"
-      },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "Catalogue : tests",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
-      "args": [
-        "manage.py",
-        "test",
-        "catalog"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}/projects/monprojet"
-      },
-      "group": "test",
-      "problemMatcher": []
-    },
-    {
-      "label": "Catalogue : migrations",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
-      "args": [
-        "manage.py",
-        "migrate"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}/projects/monprojet"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Préparer les ateliers",
+      "label": "Préparer le cabinet médical",
       "type": "process",
       "command": "powershell.exe",
       "args": [
@@ -118,7 +71,7 @@
       }
     },
     {
-      "label": "Vérifier tous les ateliers",
+      "label": "Vérifier le cabinet médical",
       "type": "process",
       "command": "powershell.exe",
       "args": [
