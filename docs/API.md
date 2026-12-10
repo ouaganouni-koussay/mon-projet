@@ -62,6 +62,6 @@ Avec des données fictives et le serveur local démarré :
 5. Comparer les droits du superutilisateur et du secrétariat : ce dernier peut créer et modifier, mais une suppression doit répondre 403.
 6. Se déconnecter et vérifier que la lecture des ressources répond 403. Les modifications avec une session exigent un jeton CSRF valide.
 
-Les tests automatisés conservés dans le projet ciblent `AccountApp`. Les opérations API se vérifient avec ce parcours et le contrat ci-dessus.
+Les opérations API se vérifient avec ce parcours et le contrat ci-dessus.
 
 Références : [permissions DRF](https://www.django-rest-framework.org/api-guide/permissions/) et [validation des serializers](https://www.django-rest-framework.org/api-guide/serializers/#validation).

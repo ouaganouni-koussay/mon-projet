@@ -68,7 +68,6 @@ Ouvrir la racine `mon-projet` dans VS Code. L’interpréteur est `.venv/Scripts
 
 - `Cabinet médical : démarrer` ;
 - `Cabinet médical : migrations` ;
-- `Cabinet médical : tests` ;
 - `Préparer le cabinet médical` ;
 - `Vérifier le cabinet médical`.
 

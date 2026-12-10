@@ -42,7 +42,7 @@ Le code et les migrations se trouvent dans `projects/GestionCabinetMedical/`. La
 | --- | --- |
 | [Installation](docs/installation.md) | Préparation, commandes directes, comptes et données fictives |
 | [Architecture](docs/architecture.md) | Dossiers, modèles et données locales |
-| [Validation](docs/validation.md) | Contrôles, tests et parcours de vérification |
+| [Validation](docs/validation.md) | Contrôles Django et parcours de vérification manuelle |
 | [Atelier du cabinet médical](projects/GestionCabinetMedical/README.md) | Correspondance avec le PDF, routes et règles métier |
 | [Contrat API](docs/API.md) | Ressources REST, authentification, permissions et exemples |
 
@@ -52,12 +52,11 @@ Pour vérifier le cabinet :
 powershell -File .\scripts\check.ps1
 ```
 
-Les tests utilisent une base temporaire. Dans VS Code, ouvrir ce dossier `mon-projet` et utiliser **Terminal > Exécuter la tâche** :
+Dans VS Code, ouvrir ce dossier `mon-projet` et utiliser **Terminal > Exécuter la tâche** :
 
 | Tâche | Action |
 | --- | --- |
 | `Cabinet médical : démarrer` | Lancer le serveur local |
 | `Cabinet médical : migrations` | Appliquer les migrations |
-| `Cabinet médical : tests` | Exécuter les tests Django |
 | `Préparer le cabinet médical` | Préparer l’environnement et la base |
-| `Vérifier le cabinet médical` | Contrôler la configuration, les migrations du code et les tests |
+| `Vérifier le cabinet médical` | Contrôler la configuration et les migrations du code ; tâche de vérification par défaut |

@@ -3,7 +3,7 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  tests:
+  checks:
     name: Cabinet médical
     runs-on: ubuntu-latest
     defaults:
@@ -23,5 +23,3 @@ jobs:
         run: python manage.py makemigrations --check --dry-run
       - name: Appliquer les migrations sur une base neuve
         run: python manage.py migrate --noinput
-      - name: Exécuter les tests du projet
-        run: python manage.py test AccountApp

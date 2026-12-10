@@ -107,7 +107,6 @@ Depuis ce dossier :
 ..\..\.venv\Scripts\python.exe manage.py check
 ..\..\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ..\..\.venv\Scripts\python.exe manage.py showmigrations AccountApp AppointmentApp
-..\..\.venv\Scripts\python.exe manage.py test AccountApp
 ```
 
-Les tests automatisés conservés ciblent `AccountApp` et utilisent une base temporaire. Les rendez-vous, le CRUD et l’API disposent de parcours de vérification manuelle dans [validation.md](../../docs/validation.md) et [le contrat API](../../docs/API.md).
+Ces commandes contrôlent la configuration et l’état des migrations. Les fonctionnalités du cabinet, le CRUD et l’API disposent de parcours de vérification manuelle dans [validation.md](../../docs/validation.md) et [le contrat API](../../docs/API.md).

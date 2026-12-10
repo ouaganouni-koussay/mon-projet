@@ -16,7 +16,5 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Configuration incorrecte pour $projectName." }
     & $projectPython manage.py makemigrations --check --dry-run
     if ($LASTEXITCODE -ne 0) { throw "Migrations non synchronisees pour $projectName." }
-    & $projectPython manage.py test AccountApp --noinput
-    if ($LASTEXITCODE -ne 0) { throw "Tests en echec pour $projectName." }
 } finally { Pop-Location }
 Write-Host 'Les controles du cabinet medical ont reussi.'

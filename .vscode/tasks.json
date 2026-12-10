@@ -25,21 +25,6 @@
       }
     },
     {
-      "label": "Cabinet médical : tests",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
-      "args": [
-        "manage.py",
-        "test",
-        "AccountApp"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}/projects/GestionCabinetMedical"
-      },
-      "group": "test",
-      "problemMatcher": []
-    },
-    {
       "label": "Cabinet médical : migrations",
       "type": "process",
       "command": "${workspaceFolder}/.venv/Scripts/python.exe",

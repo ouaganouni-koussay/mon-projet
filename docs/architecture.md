@@ -37,8 +37,8 @@ La base porte le nom de classe `koussay3A12.sqlite3`. La base et les médias loc
 
 - `scripts/setup.ps1` : environnement, dépendances et migrations du cabinet.
 - `scripts/start.ps1` : serveur local, avec port configurable.
-- `scripts/check.ps1` : configuration, état des migrations du code et tests.
+- `scripts/check.ps1` : configuration et état des migrations du code.
 - `.vscode/` : interpréteur `.venv` et tâches du cabinet médical.
-- `.github/workflows/` : vérification du cabinet sur Python 3.12.
+- `.github/workflows/` : contrôles Django et application des migrations sur une base neuve avec Python 3.12.
 
 Les commandes manuelles équivalentes sont présentées dans [installation.md](installation.md).
