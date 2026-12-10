@@ -9,6 +9,16 @@
             <a href="{% url 'list_patient' %}" {% if request.resolver_match.url_name == 'list_patient' %}aria-current="page"{% endif %}>Patients</a>
             <a href="{% url 'list_rdv' %}" {% if request.resolver_match.url_name == 'list_rdv' or request.resolver_match.url_name == 'list_rdv_status' %}aria-current="page"{% endif %}>Rendez-vous</a>
         </nav>
-        <a class="admin-link" href="{% url 'admin:index' %}">Administration <span aria-hidden="true">↗</span></a>
+        <div class="header-actions">
+            {% if request.user.is_authenticated %}
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button class="admin-link logout-button" type="submit">Déconnexion</button>
+                </form>
+            {% else %}
+                <a class="admin-link" href="{% url 'login' %}">Connexion</a>
+            {% endif %}
+            <a class="admin-link" href="{% url 'admin:index' %}">Administration <span aria-hidden="true">↗</span></a>
+        </div>
     </div>
 </header>

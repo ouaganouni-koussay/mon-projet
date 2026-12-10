@@ -31,3 +31,31 @@
         flex-wrap: wrap;
     }
 }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.logout-button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .header-actions {
+        margin-left: auto;
+    }
+
+    .header-actions .admin-link {
+        margin-left: 0;
+    }
+}

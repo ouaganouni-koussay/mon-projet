@@ -88,6 +88,8 @@ Les gabarits utilisent une base commune, un en-tête inclus, des fichiers statiq
 | `/rdv/<pk>/modifier/` | Modification générale : participants, date, motif et statut |
 | `/rdv/<pk>/supprimer/` | Confirmation de suppression puis POST |
 | `/medecin/<matricule>/` | Défi regex : licence de six chiffres exactement |
+| `/accounts/login/` | Connexion au site |
+| `/accounts/logout/` | Déconnexion par POST |
 | `/admin/` | Back-Office |
 | `/api/` | API REST réservée aux comptes équipe autorisés |
 | `/api-auth/login/` | Connexion à l’API navigable |

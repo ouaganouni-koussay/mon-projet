@@ -1,0 +1,21 @@
+{% extends 'AccountApp/base.html' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<section class="panel form-panel">
+    <div class="form-body">
+        <p class="eyebrow">Authentification</p>
+        <h1>Se connecter</h1>
+        <p>Connectez-vous à votre espace du cabinet médical.</p>
+    </div>
+    <form method="post" class="form-body">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Se connecter</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
