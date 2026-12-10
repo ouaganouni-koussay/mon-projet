@@ -31,7 +31,7 @@ Le workflow GitHub Actions exécute les contrôles Django et applique les migrat
 
 ## Parcours manuel
 
-1. Ouvrir l’accueil, les médecins et les patients ; consulter les spécialités et les liens vers les rendez-vous.
+1. Ouvrir l’accueil, les médecins et les patients ; consulter les liens vers les rendez-vous. Depuis la navigation, ouvrir `/specialites/` et vérifier que la page affiche uniquement les noms des spécialités, triés de A à Z, sans liste de médecins.
 2. Prendre un rendez-vous pour un patient ; saisir ensuite une date passée ou un créneau déjà pris et observer l’erreur du formulaire.
 3. Modifier un rendez-vous en attente, puis l’annuler. Vérifier que l’annulation utilise POST et que le bouton devient désactivé.
 4. Consulter un détail sans ordonnance puis avec une ordonnance PDF. Une URL associant un autre patient au rendez-vous doit répondre 404.

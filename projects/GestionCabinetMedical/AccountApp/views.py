@@ -6,7 +6,7 @@ from django.views.generic import ListView
 
 from AppointmentApp.models import Appointment
 
-from .models import Doctor, Patient
+from .models import Doctor, Patient, Specialty
 
 
 def home(request):
@@ -67,3 +67,10 @@ class ListPatient(ListView):
     template_name = "AccountApp/patient_list.html"
     context_object_name = "patients"
     ordering = ("username",)
+
+
+class ListSpecialite(ListView):
+    model = Specialty
+    template_name = "AccountApp/specialty_list.html"
+    context_object_name = "specialties"
+    ordering = ("name",)

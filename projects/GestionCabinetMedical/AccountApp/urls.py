@@ -15,4 +15,5 @@ urlpatterns = [
         name="detail_medecin_matricule",
     ),
     path("patients/", views.ListPatient.as_view(), name="list_patient"),
+    path("specialites/", views.ListSpecialite.as_view(), name="list_specialite"),
 ]

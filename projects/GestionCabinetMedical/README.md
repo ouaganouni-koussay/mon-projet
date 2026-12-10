@@ -67,6 +67,7 @@ Les gabarits utilisent une base commune, un en-tête inclus, des fichiers statiq
 | --- | --- |
 | `/` | Accueil, statistiques et prochaines consultations |
 | `/bonjour/koussay3A12/` | HttpResponse « Bonjour koussay3A12 » |
+| `/specialites/` | Liste indépendante des noms de spécialités, triés de A à Z |
 | `/medecins/` | ListView triée par username et affichage des spécialités |
 | `/medecins/fonction/` | Même liste avec une fonction et render |
 | `/medecins/<doctor_id>/` | Fiche médecin, spécialités, consultations et patients |

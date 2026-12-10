@@ -8,3 +8,26 @@
 
 /* Espacement des formulaires, détails et confirmations. */
 .form-panel>form.form-body{padding:28px 30px}.form-body>p{margin-bottom:20px}.detail-grid h2{margin-bottom:25px}.detail-grid h3{margin:20px 0 10px}.detail-grid p+p{margin-top:12px}.form-panel.panel-body>p+p{margin-top:12px}.form-panel.panel-body>form{padding:0}.button:disabled{opacity:.5;cursor:not-allowed}.page-actions form{margin:0}.page-heading{flex-wrap:wrap}.panel-body>p{overflow-wrap:anywhere}@media(max-width:720px){.form-panel>form.form-body{padding:24px 20px}}
+
+.specialty-list {
+    max-width: 42rem;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.specialty-list li {
+    padding: 14px 22px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.specialty-list li + li {
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+    .main-nav {
+        flex-wrap: wrap;
+    }
+}
