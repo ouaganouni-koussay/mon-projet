@@ -1,6 +1,6 @@
 # Architecture du cabinet médical
 
-Le dépôt `mon-projet` contient le projet Django `GestionCabinetMedical`. Son code se trouve dans `projects/GestionCabinetMedical/`, sa documentation dans `docs/` et ses commandes de préparation et de contrôle dans `scripts/`.
+Le dépôt `mon-projet` contient le projet Django `GestionCabinetMedical`. Son code se trouve dans `projects/GestionCabinetMedical/` et sa documentation dans `docs/`. Les commandes Django s’exécutent directement avec son fichier `manage.py` et l’interpréteur de `.venv`.
 
 ## Noms et responsabilités
 
@@ -35,10 +35,8 @@ La base porte le nom de classe `koussay3A12.sqlite3`. La base et les médias loc
 
 ## Outils
 
-- `scripts/setup.ps1` : environnement, dépendances et migrations du cabinet.
-- `scripts/start.ps1` : serveur local, avec port configurable.
-- `scripts/check.ps1` : configuration et état des migrations du code.
+- `manage.py` : migrations, serveur local et contrôles Django.
 - `.vscode/` : interpréteur `.venv` et tâches du cabinet médical.
 - `.github/workflows/` : contrôles Django et application des migrations sur une base neuve avec Python 3.12.
 
-Les commandes manuelles équivalentes sont présentées dans [installation.md](installation.md).
+Les commandes de préparation, de démarrage et de contrôle sont présentées dans [installation.md](installation.md).

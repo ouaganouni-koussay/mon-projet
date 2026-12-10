@@ -7,18 +7,12 @@ Les contrôles utilisent la configuration Django de `GestionCabinetMedical`. Les
 Depuis la racine du dépôt :
 
 ```powershell
-powershell -File .\scripts\check.ps1
-```
-
-Le script exécute `check` et vérifie qu’aucune migration du code ne manque avec `makemigrations --check --dry-run`. Il n’applique pas de migration à la base de travail. La préparation du schéma se fait avec `setup.ps1` ou `migrate`.
-
-## Commandes directes
-
-```powershell
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py check
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py makemigrations --check --dry-run
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py showmigrations AccountApp AppointmentApp
 ```
+
+`check` contrôle la configuration et `makemigrations --check --dry-run` vérifie qu’aucune migration du code ne manque. Ces commandes n’appliquent pas de migration à la base de travail. La préparation du schéma se fait avec `manage.py migrate`.
 
 ## Points de vérification manuelle
 

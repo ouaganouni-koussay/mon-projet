@@ -4,11 +4,13 @@ Projet Django de l’étude de cas **Etude de cas -CRUDFinal** : modèles, Back-
 
 ## Lancer et préparer les données
 
-L’installation du projet se fait une fois depuis la racine du dépôt avec `scripts/setup.ps1` ; voir [la notice d’installation](../../docs/installation.md).
+La préparation utilise l’environnement `.venv` à la racine du dépôt ; voir [la notice d’installation](../../docs/installation.md).
 
-Depuis ce dossier `projects/GestionCabinetMedical`, les commandes directes sont :
+Depuis ce dossier `projects/GestionCabinetMedical`, préparer puis démarrer le projet :
 
 ```powershell
+py -3.12 -m venv ..\..\.venv
+..\..\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ..\..\.venv\Scripts\python.exe manage.py migrate
 ..\..\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
@@ -22,7 +24,7 @@ Pour ajouter les données fictives et créer séparément son administrateur :
 ..\..\.venv\Scripts\python.exe manage.py createsuperuser
 ```
 
-`seed_demo` prépare 5 spécialités, 5 médecins, 5 patients, au moins 10 rendez-vous fictifs et `secretaire1` dans `Secrétaires`. Choisir son propre mot de passe initial. Une relance conserve les comptes, leurs mots de passe et les données existantes. Aucun compte n’est créé automatiquement par le script d’installation.
+`seed_demo` prépare 5 spécialités, 5 médecins, 5 patients, au moins 10 rendez-vous fictifs et `secretaire1` dans `Secrétaires`. Choisir son propre mot de passe initial. Une relance conserve les comptes, leurs mots de passe et les données existantes. La création des comptes reste explicite.
 
 La base est `koussay3A12.sqlite3` dans ce dossier. Les ordonnances locales se trouvent dans `media/prescriptions/`.
 

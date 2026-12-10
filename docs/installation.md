@@ -4,13 +4,7 @@ Exécuter les commandes suivantes depuis la racine du dépôt `mon-projet`, sauf
 
 ## Préparer le cabinet médical
 
-```powershell
-powershell -File .\scripts\setup.ps1
-```
-
-Le script crée ou réutilise `.venv`, installe les dépendances du cabinet et applique ses migrations. Il ne crée pas de compte ni de données fictives.
-
-Les commandes directes équivalentes sont :
+Créer l’environnement, installer les dépendances puis appliquer les migrations :
 
 ```powershell
 py -3.12 -m venv .venv
@@ -23,19 +17,13 @@ Ces commandes utilisent explicitement l’interpréteur : l’activation de l’
 ## Démarrer le serveur
 
 ```powershell
-powershell -File .\scripts\start.ps1
+.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py runserver 127.0.0.1:8000
 ```
 
 Le cabinet est disponible sur [127.0.0.1:8000](http://127.0.0.1:8000/). Pour choisir un autre port :
 
 ```powershell
-powershell -File .\scripts\start.ps1 -Port 8002
-```
-
-La commande directe est :
-
-```powershell
-.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py runserver 127.0.0.1:8000
+.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py runserver 127.0.0.1:8002
 ```
 
 **Ctrl + C** arrête le serveur.
@@ -68,13 +56,13 @@ Ouvrir la racine `mon-projet` dans VS Code. L’interpréteur est `.venv/Scripts
 
 - `Cabinet médical : démarrer` ;
 - `Cabinet médical : migrations` ;
-- `Préparer le cabinet médical` ;
 - `Vérifier le cabinet médical`.
 
 Pour lancer les contrôles depuis le terminal :
 
 ```powershell
-powershell -File .\scripts\check.ps1
+.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py check
+.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py makemigrations --check --dry-run
 ```
 
 Le détail des garanties vérifiées et des parcours manuels figure dans [validation.md](validation.md). Les fonctionnalités de l’atelier sont décrites dans [la notice du cabinet](../projects/GestionCabinetMedical/README.md).

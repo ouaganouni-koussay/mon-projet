@@ -38,41 +38,45 @@
       "problemMatcher": []
     },
     {
-      "label": "Préparer le cabinet médical",
+      "label": "Cabinet médical : vérifier la configuration",
       "type": "process",
-      "command": "powershell.exe",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": [
-        "-File",
-        "${workspaceFolder}/scripts/setup.ps1"
+        "manage.py",
+        "check"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/projects/GestionCabinetMedical"
       },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
-      }
+      "hide": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Cabinet médical : vérifier les migrations",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/projects/GestionCabinetMedical"
+      },
+      "hide": true,
+      "problemMatcher": []
     },
     {
       "label": "Vérifier le cabinet médical",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-File",
-        "${workspaceFolder}/scripts/check.ps1"
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Cabinet médical : vérifier la configuration",
+        "Cabinet médical : vérifier les migrations"
       ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
       "group": {
         "kind": "test",
         "isDefault": true
-      },
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated"
       }
     }
   ]
