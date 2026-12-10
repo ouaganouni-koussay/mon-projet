@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
@@ -9,7 +10,7 @@ from django.views.generic import CreateView, DeleteView, DetailView, ListView, U
 
 from AppointmentApp.models import Appointment
 
-from .forms import SpecialtyForm
+from .forms import PatientSearchForm, SpecialtyForm
 from .models import Doctor, Patient, Specialty
 
 
@@ -71,6 +72,27 @@ class ListPatient(ListView):
     template_name = "AccountApp/patient_list.html"
     context_object_name = "patients"
     ordering = ("username",)
+
+    def get_queryset(self):
+        self.search_form = PatientSearchForm(self.request.GET or None)
+        patients = super().get_queryset()
+        if not self.search_form.is_valid():
+            return patients.none()
+
+        term = self.search_form.cleaned_data["term"]
+        if term:
+            patients = patients.filter(
+                Q(username__icontains=term)
+                | Q(first_name__icontains=term)
+                | Q(last_name__icontains=term)
+                | Q(national_id__icontains=term)
+            )
+        return patients
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["search_form"] = self.search_form
+        return context
 
 
 class ListSpecialite(ListView):

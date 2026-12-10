@@ -59,3 +59,28 @@
         margin-left: 0;
     }
 }
+
+.patient-search {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.patient-search .form-field {
+    flex: 1;
+    min-width: 220px;
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .patient-search {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .patient-search .button {
+        width: 100%;
+    }
+}

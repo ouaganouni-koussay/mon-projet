@@ -1,6 +1,81 @@
 {% extends 'AccountApp/base.html' %}
+
 {% block title %}Patients{% endblock %}
+
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">Les dossiers du cabinet</p><h1>Nos patients</h1><p>Retrouvez les consultations de chaque patient et planifiez son prochain rendez-vous.</p></div><span class="count-pill">{{ patients|length }} patient{{ patients|length|pluralize }}</span></div>
-<section class="panel">{% if patients %}<div class="table-scroll"><table><thead><tr><th>Patient</th><th>CIN</th><th>Téléphone</th><th>Date de naissance</th><th>Rendez-vous</th></tr></thead><tbody>{% for patient in patients %}<tr><td><div class="person-cell"><span class="avatar avatar-small" aria-hidden="true">{{ patient.first_name|default:patient.username|slice:':1'|upper }}</span><div><strong>{{ patient }}</strong><small>@{{ patient.username }}</small></div></div></td><td>{{ patient.national_id }}</td><td>{{ patient.phone }}</td><td>{{ patient.birth_date|date:'d/m/Y' }}</td><td><div class="row-actions"><a href="{% url 'mes_rdv' patient_id=patient.pk %}" class="text-link">Consulter</a><a href="{% url 'prendre_rdv' patient_id=patient.pk %}" class="button button-small button-secondary">Prendre RDV</a></div></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon" aria-hidden="true">＋</div><h2>Aucun patient enregistré</h2><p>Ajoutez les premiers dossiers dans l’administration.</p><a class="button button-primary" href="{% url 'admin:AccountApp_patient_add' %}">Ajouter un patient</a></div>{% endif %}</section>
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Les dossiers du cabinet</p>
+        <h1>Nos patients</h1>
+        <p>Retrouvez les consultations de chaque patient et planifiez son prochain rendez-vous.</p>
+    </div>
+    <span class="count-pill">{{ patients|length }} patient{{ patients|length|pluralize }}</span>
+</div>
+
+<section class="panel">
+    <form method="get" class="patient-search" role="search">
+        <div class="form-field">
+            {{ search_form.term.label_tag }}
+            {{ search_form.term }}
+            {{ search_form.term.errors }}
+        </div>
+        <button class="button button-primary" type="submit">Rechercher</button>
+        {% if request.GET.term %}
+            <a class="button button-secondary" href="{% url 'list_patient' %}">Effacer</a>
+        {% endif %}
+    </form>
+
+    {% if patients %}
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>CIN</th>
+                        <th>Téléphone</th>
+                        <th>Date de naissance</th>
+                        <th>Rendez-vous</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                        <tr>
+                            <td>
+                                <div class="person-cell">
+                                    <span class="avatar avatar-small" aria-hidden="true">{{ patient.first_name|default:patient.username|slice:':1'|upper }}</span>
+                                    <div>
+                                        <strong>{{ patient }}</strong>
+                                        <small>@{{ patient.username }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ patient.national_id }}</td>
+                            <td>{{ patient.phone }}</td>
+                            <td>{{ patient.birth_date|date:'d/m/Y' }}</td>
+                            <td>
+                                <div class="row-actions">
+                                    <a href="{% url 'mes_rdv' patient_id=patient.pk %}" class="text-link">Consulter</a>
+                                    <a href="{% url 'prendre_rdv' patient_id=patient.pk %}" class="button button-small button-secondary">Prendre RDV</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">＋</div>
+            {% if request.GET.term %}
+                <h2>Aucun patient trouvé</h2>
+                <p>Aucun dossier ne correspond à cette recherche.</p>
+                <a class="button button-secondary" href="{% url 'list_patient' %}">Effacer la recherche</a>
+            {% else %}
+                <h2>Aucun patient enregistré</h2>
+                <p>Ajoutez les premiers dossiers dans l’administration.</p>
+                <a class="button button-primary" href="{% url 'admin:AccountApp_patient_add' %}">Ajouter un patient</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
 {% endblock %}

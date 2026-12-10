@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Specialty
+from .models import Patient, Specialty
 
 
 class SpecialtyForm(forms.ModelForm):
@@ -28,3 +28,19 @@ class SpecialtyForm(forms.ModelForm):
                 "Une spécialité portant ce nom existe déjà."
             )
         return name
+
+
+class PatientSearchForm(forms.Form):
+    """Filtre la liste sans modifier les dossiers patients."""
+
+    term = forms.CharField(
+        label="Rechercher un patient",
+        max_length=100,
+        required=False,
+        widget=forms.SearchInput(
+            attrs={
+                "placeholder": "Nom, identifiant ou CIN",
+                "autocomplete": "off",
+            }
+        ),
+    )

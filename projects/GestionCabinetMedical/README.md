@@ -75,7 +75,7 @@ Les gabarits utilisent une base commune, un en-tête inclus, des fichiers statiq
 | `/medecins/` | ListView triée par username et affichage des spécialités |
 | `/medecins/fonction/` | Même liste avec une fonction et render |
 | `/medecins/<doctor_id>/` | Fiche médecin, spécialités, consultations et patients |
-| `/patients/` | Choix du patient |
+| `/patients/` | Liste avec recherche `Form` par nom, identifiant ou CIN |
 | `/rdv/<patient_id>/` | Mes rendez-vous : détails, modifier, annuler, supprimer |
 | `/rdv/<patient_id>/nouveau/` | Prendre rendez-vous sans choisir le patient ni le statut |
 | `/rdv/<patient_id>/<rdv_id>/` | Détail appartenant au patient de l’URL |
