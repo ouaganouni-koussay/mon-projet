@@ -1,11 +1,15 @@
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
+from django.urls import reverse_lazy
 from django.utils import timezone
 from django.utils.html import format_html
-from django.views.generic import ListView
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from AppointmentApp.models import Appointment
 
+from .forms import SpecialtyForm
 from .models import Doctor, Patient, Specialty
 
 
@@ -74,3 +78,80 @@ class ListSpecialite(ListView):
     template_name = "AccountApp/specialty_list.html"
     context_object_name = "specialties"
     ordering = ("name",)
+
+
+class SpecialtyStaffPermissionMixin(LoginRequiredMixin, PermissionRequiredMixin):
+    """Réserve les écritures aux membres de l'équipe ayant la permission Django."""
+
+    def has_permission(self):
+        return self.request.user.is_staff and super().has_permission()
+
+
+class DetailSpecialite(DetailView):
+    model = Specialty
+    template_name = "AccountApp/specialty_detail.html"
+    context_object_name = "specialty"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        doctors = self.object.doctor_set.order_by(
+            "last_name", "first_name", "username",
+        )
+        context["doctors"] = doctors
+        context["doctor_count"] = doctors.count()
+        return context
+
+
+class AjouterSpecialite(SpecialtyStaffPermissionMixin, CreateView):
+    model = Specialty
+    form_class = SpecialtyForm
+    template_name = "AccountApp/specialty_form.html"
+    permission_required = "AccountApp.add_specialty"
+    success_url = reverse_lazy("list_specialite")
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(
+            self.request,
+            f"La spécialité « {self.object.name} » a été ajoutée.",
+        )
+        return response
+
+
+class ModifierSpecialite(SpecialtyStaffPermissionMixin, UpdateView):
+    model = Specialty
+    form_class = SpecialtyForm
+    template_name = "AccountApp/specialty_form.html"
+    context_object_name = "object"
+    permission_required = "AccountApp.change_specialty"
+    success_url = reverse_lazy("list_specialite")
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(
+            self.request,
+            f"La spécialité « {self.object.name} » a été mise à jour.",
+        )
+        return response
+
+
+class SupprimerSpecialite(SpecialtyStaffPermissionMixin, DeleteView):
+    model = Specialty
+    template_name = "AccountApp/specialty_confirm_delete.html"
+    context_object_name = "specialty"
+    permission_required = "AccountApp.delete_specialty"
+    success_url = reverse_lazy("list_specialite")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["linked_doctor_count"] = self.object.doctor_set.count()
+        return context
+
+    def form_valid(self, form):
+        specialty_name = self.object.name
+        response = super().form_valid(form)
+        messages.success(
+            self.request,
+            f"La spécialité « {specialty_name} » a été supprimée.",
+        )
+        return response

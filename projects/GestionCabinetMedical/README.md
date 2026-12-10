@@ -68,6 +68,10 @@ Les gabarits utilisent une base commune, un en-tête inclus, des fichiers statiq
 | `/` | Accueil, statistiques et prochaines consultations |
 | `/bonjour/koussay3A12/` | HttpResponse « Bonjour koussay3A12 » |
 | `/specialites/` | Liste indépendante des noms de spécialités, triés de A à Z |
+| `/specialites/<int:pk>/` | Détail public : ID, dates de création/modification et médecins associés |
+| `/specialites/ajouter/` | Création pour un compte équipe avec `AccountApp.add_specialty` |
+| `/specialites/<int:pk>/modifier/` | Modification pour un compte équipe avec `AccountApp.change_specialty` |
+| `/specialites/<int:pk>/supprimer/` | Confirmation puis suppression POST avec `AccountApp.delete_specialty` |
 | `/medecins/` | ListView triée par username et affichage des spécialités |
 | `/medecins/fonction/` | Même liste avec une fonction et render |
 | `/medecins/<doctor_id>/` | Fiche médecin, spécialités, consultations et patients |
@@ -89,6 +93,8 @@ Les gabarits utilisent une base commune, un en-tête inclus, des fichiers statiq
 | `/api-auth/login/` | Connexion à l’API navigable |
 
 La route du défi matricule accepte six chiffres ; le champ métier `license_number` accepte six caractères. Les autres fiches médecin utilisent leur identifiant entier.
+
+La liste et le détail des spécialités sont publics. Leur création, modification et suppression exigent une session équipe et la permission Django correspondante. La suppression retire la spécialité et ses associations aux médecins, en conservant les médecins ; la page de confirmation seule ne supprime rien.
 
 ## Règles métier
 

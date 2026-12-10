@@ -14,8 +14,9 @@ from .models import Doctor, Patient, Specialty, User
 
 @admin.register(Specialty)
 class SpecialtyAdmin(admin.ModelAdmin):
-    list_display = ("name",)
+    list_display = ("id", "name", "created_at", "updated_at")
     search_fields = ("name",)
+    readonly_fields = ("id", "created_at", "updated_at")
     ordering = ("name",)
 
 

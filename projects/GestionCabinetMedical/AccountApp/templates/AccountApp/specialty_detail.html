@@ -1,0 +1,89 @@
+{% extends 'AccountApp/base.html' %}
+
+{% block title %}{{ specialty.name }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'list_specialite' %}"><span aria-hidden="true">←</span> Toutes les spécialités</a>
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Spécialité du cabinet</p>
+        <h1>{{ specialty.name }}</h1>
+        <p>Retrouvez les médecins qui exercent cette spécialité au cabinet.</p>
+    </div>
+    {% if request.user.is_staff %}
+        {% if perms.AccountApp.change_specialty or perms.AccountApp.delete_specialty %}
+            <div class="page-actions">
+                {% if perms.AccountApp.change_specialty %}
+                    <a class="button button-primary" href="{% url 'specialite_modifier' pk=specialty.pk %}">Modifier</a>
+                {% endif %}
+                {% if perms.AccountApp.delete_specialty %}
+                    <a class="button button-danger" href="{% url 'specialite_supprimer' pk=specialty.pk %}">Supprimer</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+<section class="panel panel-body">
+    <p class="eyebrow">Informations de la spécialité</p>
+    <dl class="detail-list">
+        <div>
+            <dt>Identifiant</dt>
+            <dd>#{{ specialty.pk }}</dd>
+        </div>
+        <div>
+            <dt>Créée le</dt>
+            <dd>{{ specialty.created_at|date:"d/m/Y à H:i" }}</dd>
+        </div>
+        <div>
+            <dt>Dernière modification</dt>
+            <dd>{{ specialty.updated_at|date:"d/m/Y à H:i" }}</dd>
+        </div>
+    </dl>
+</section>
+
+<section class="panel">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Équipe médicale</p>
+            <h2>Médecins de cette spécialité</h2>
+        </div>
+        <span class="count-pill">{{ doctor_count }} médecin{{ doctor_count|pluralize }}</span>
+    </div>
+    {% if doctors %}
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Médecin</th>
+                        <th scope="col"><span class="sr-only">Action</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctors %}
+                        <tr>
+                            <td>
+                                <strong>Dr {{ doctor.get_full_name|default:doctor.username }}</strong>
+                                <small>@{{ doctor.username }}</small>
+                            </td>
+                            <td class="table-action">
+                                <a href="{% url 'detail_medecin' doctor_id=doctor.pk %}">Voir la fiche <span aria-hidden="true">→</span></a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">＋</div>
+            <h3>Aucun médecin associé</h3>
+            <p>Cette spécialité ne possède pas encore de médecin associé.</p>
+            {% if request.user.is_staff and perms.AccountApp.add_doctor %}
+                <a class="button button-primary" href="{% url 'admin:AccountApp_doctor_add' %}">Ajouter un médecin</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

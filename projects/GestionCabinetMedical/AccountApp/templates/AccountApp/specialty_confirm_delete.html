@@ -1,0 +1,31 @@
+{% extends 'AccountApp/base.html' %}
+
+{% block title %}Supprimer {{ specialty.name }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'specialite_detail' pk=specialty.pk %}"><span aria-hidden="true">←</span> Revenir à la spécialité</a>
+<section class="panel form-panel panel-body danger-panel">
+    <p class="eyebrow">Confirmation de suppression</p>
+    <h1>Supprimer la spécialité</h1>
+    <p>Voulez-vous supprimer la spécialité <strong>{{ specialty.name }}</strong> ?</p>
+    <div class="warning-note">
+        {% if linked_doctor_count %}
+            Cette spécialité est associée à {{ linked_doctor_count }} médecin{{ linked_doctor_count|pluralize }}.
+            Sa suppression la retirera des spécialités de ces médecins.
+        {% else %}
+            Cette spécialité n’est associée à aucun médecin.
+        {% endif %}
+        Les fiches des médecins seront conservées.
+    </div>
+    {% if request.user.is_staff and perms.AccountApp.delete_specialty %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button class="button button-danger" type="submit">Confirmer la suppression</button>
+                <a class="button button-secondary" href="{% url 'specialite_detail' pk=specialty.pk %}">Annuler</a>
+            </div>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}

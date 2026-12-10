@@ -1,0 +1,29 @@
+{% extends 'AccountApp/base.html' %}
+
+{% block title %}{% if object %}Modifier la spécialité{% else %}Ajouter une spécialité{% endif %}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'list_specialite' %}"><span aria-hidden="true">←</span> Toutes les spécialités</a>
+<section class="panel form-panel">
+    <div class="form-body">
+        <p class="eyebrow">Spécialités du cabinet</p>
+        <h1>{% if object %}Modifier la spécialité{% else %}Ajouter une spécialité{% endif %}</h1>
+    </div>
+    {% if request.user.is_staff %}
+        {% if object and perms.AccountApp.change_specialty or not object and perms.AccountApp.add_specialty %}
+            <form method="post" class="form-body">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="form-actions">
+                    <button class="button button-primary" type="submit">{% if object %}Enregistrer les modifications{% else %}Ajouter la spécialité{% endif %}</button>
+                    {% if object %}
+                        <a class="button button-secondary" href="{% url 'specialite_detail' pk=object.pk %}">Annuler</a>
+                    {% else %}
+                        <a class="button button-secondary" href="{% url 'list_specialite' %}">Annuler</a>
+                    {% endif %}
+                </div>
+            </form>
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

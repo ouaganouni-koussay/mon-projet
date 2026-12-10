@@ -16,4 +16,24 @@ urlpatterns = [
     ),
     path("patients/", views.ListPatient.as_view(), name="list_patient"),
     path("specialites/", views.ListSpecialite.as_view(), name="list_specialite"),
+    path(
+        "specialites/ajouter/",
+        views.AjouterSpecialite.as_view(),
+        name="specialite_ajouter",
+    ),
+    path(
+        "specialites/<int:pk>/",
+        views.DetailSpecialite.as_view(),
+        name="specialite_detail",
+    ),
+    path(
+        "specialites/<int:pk>/modifier/",
+        views.ModifierSpecialite.as_view(),
+        name="specialite_modifier",
+    ),
+    path(
+        "specialites/<int:pk>/supprimer/",
+        views.SupprimerSpecialite.as_view(),
+        name="specialite_supprimer",
+    ),
 ]

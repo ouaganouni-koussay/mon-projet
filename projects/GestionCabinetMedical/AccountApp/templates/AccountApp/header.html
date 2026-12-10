@@ -5,7 +5,7 @@
         <nav class="main-nav" aria-label="Navigation principale">
             <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Accueil</a>
             <a href="{% url 'list_medecin' %}" {% if request.resolver_match.url_name == 'list_medecin' or request.resolver_match.url_name == 'detail_medecin' or request.resolver_match.url_name == 'list_medecin_function' %}aria-current="page"{% endif %}>Médecins</a>
-            <a href="{% url 'list_specialite' %}" {% if request.resolver_match.url_name == 'list_specialite' %}aria-current="page"{% endif %}>Spécialités</a>
+            <a href="{% url 'list_specialite' %}" {% if request.resolver_match.url_name == 'list_specialite' or request.resolver_match.url_name == 'specialite_detail' or request.resolver_match.url_name == 'specialite_ajouter' or request.resolver_match.url_name == 'specialite_modifier' or request.resolver_match.url_name == 'specialite_supprimer' %}aria-current="page"{% endif %}>Spécialités</a>
             <a href="{% url 'list_patient' %}" {% if request.resolver_match.url_name == 'list_patient' %}aria-current="page"{% endif %}>Patients</a>
             <a href="{% url 'list_rdv' %}" {% if request.resolver_match.url_name == 'list_rdv' or request.resolver_match.url_name == 'list_rdv_status' %}aria-current="page"{% endif %}>Rendez-vous</a>
         </nav>
