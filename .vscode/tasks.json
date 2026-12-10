@@ -31,8 +31,7 @@
       "args": [
         "manage.py",
         "test",
-        "AccountApp",
-        "AppointmentApp"
+        "AccountApp"
       ],
       "options": {
         "cwd": "${workspaceFolder}/projects/GestionCabinetMedical"

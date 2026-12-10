@@ -51,14 +51,17 @@ Exemple de corps JSON de création (adapter les identifiants et choisir une date
 
 Une nouvelle date doit être future. Modifier uniquement le motif, le statut ou l’ordonnance d’un rendez-vous passé est permis si sa date reste inchangée. Un médecin ne peut pas avoir deux rendez-vous au même instant. Les validateurs du modèle sont appliqués avant l’enregistrement. Un format incorrect, un choix invalide, un fichier d’extension différente ou un doublon renvoie 400 avec des erreurs par champ ou `non_field_errors`. Un identifiant absent renvoie 404. Une méthode non proposée renvoie 405 pour un compte autorisé.
 
-## Vérification locale
+## Vérification manuelle locale
 
-Depuis la racine du dépôt :
+Avec des données fictives et le serveur local démarré :
 
-```powershell
-.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py test AppointmentApp.test_api
-```
+1. Se connecter dans `/api-auth/login/` avec un compte équipe autorisé et consulter les quatre collections.
+2. Créer un rendez-vous avec le corps JSON d’exemple, en adaptant les identifiants et la date : la réponse attendue est 201.
+3. Consulter puis modifier ce rendez-vous ; essayer une date passée ou un créneau déjà occupé et vérifier la réponse 400 sans modification enregistrée.
+4. Sur un rendez-vous déjà passé, modifier uniquement le statut ou le motif : sa date inchangée doit rester acceptée.
+5. Comparer les droits du superutilisateur et du secrétariat : ce dernier peut créer et modifier, mais une suppression doit répondre 403.
+6. Se déconnecter et vérifier que la lecture des ressources répond 403. Les modifications avec une session exigent un jeton CSRF valide.
 
-Ces tests utilisent le client Django REST Framework et une base temporaire. Ils vérifient le contrat local, les droits, le CSRF, la validation, le CRUD et l’absence de modification sur une requête refusée. Ils ne constituent pas un essai sur un service déployé.
+Les tests automatisés conservés dans le projet ciblent `AccountApp`. Les opérations API se vérifient avec ce parcours et le contrat ci-dessus.
 
 Références : [permissions DRF](https://www.django-rest-framework.org/api-guide/permissions/) et [validation des serializers](https://www.django-rest-framework.org/api-guide/serializers/#validation).

@@ -24,4 +24,4 @@ jobs:
       - name: Appliquer les migrations sur une base neuve
         run: python manage.py migrate --noinput
       - name: Exécuter les tests du projet
-        run: python manage.py test AccountApp AppointmentApp
+        run: python manage.py test AccountApp

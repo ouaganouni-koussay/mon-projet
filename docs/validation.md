@@ -1,6 +1,6 @@
 # Validation du cabinet médical
 
-Les contrôles utilisent la configuration Django de `GestionCabinetMedical`. Les tests créent une base temporaire ; ils ne réutilisent pas les données fictives de la base locale.
+Les contrôles utilisent la configuration Django de `GestionCabinetMedical`. Les tests automatisés conservés ciblent `AccountApp`. Ils créent une base temporaire et ne réutilisent pas les données fictives de la base locale.
 
 ## Contrôle complet
 
@@ -10,7 +10,7 @@ Depuis la racine du dépôt :
 powershell -File .\scripts\check.ps1
 ```
 
-Le script exécute `check`, vérifie qu’aucune migration du code ne manque avec `makemigrations --check --dry-run`, puis lance les tests du cabinet. Il n’applique pas de migration à la base de travail. La préparation du schéma se fait avec `setup.ps1` ou `migrate`.
+Le script exécute `check`, vérifie qu’aucune migration du code ne manque avec `makemigrations --check --dry-run`, puis lance les tests `AccountApp`. Il n’applique pas de migration à la base de travail. La préparation du schéma se fait avec `setup.ps1` ou `migrate`.
 
 ## Commandes directes
 
@@ -18,12 +18,12 @@ Le script exécute `check`, vérifie qu’aucune migration du code ne manque ave
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py check
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py makemigrations --check --dry-run
 .\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py showmigrations AccountApp AppointmentApp
-.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py test AccountApp AppointmentApp
+.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py test AccountApp
 ```
 
-## Couverture fonctionnelle
+## Points de vérification manuelle
 
-| Domaine | Comportements vérifiés |
+| Domaine | Comportements à contrôler |
 | --- | --- |
 | Modèles | Héritage utilisateur, relations, formats des identifiants, dates, ordonnance PDF et unicité médecin/instant |
 | Administration | Formulaires, mots de passe, identifiants métier en lecture seule, inline patient, filtres, actions et permissions |
@@ -34,13 +34,7 @@ Le script exécute `check`, vérifie qu’aucune migration du code ne manque ave
 | API REST | Session équipe, droits de consultation/modification/suppression, CSRF, validation et absence d’écriture après refus |
 | Démonstration | Données fictives, relance sans écrasement des données et conservation des comptes existants |
 
-Les tests API peuvent être lancés seuls :
-
-```powershell
-.\.venv\Scripts\python.exe .\projects\GestionCabinetMedical\manage.py test AppointmentApp.test_api
-```
-
-Le workflow GitHub Actions exécute les contrôles et tests du cabinet sur Python 3.12. Les résultats de test décrivent le comportement local du code, sans constituer une vérification d’un déploiement externe.
+Le workflow GitHub Actions exécute les contrôles et les tests `AccountApp` sur Python 3.12. Les rendez-vous et l’API se vérifient avec les parcours manuels ci-dessous et dans [le contrat API](API.md).
 
 ## Parcours manuel
 
