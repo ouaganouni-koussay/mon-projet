@@ -40,7 +40,7 @@ Le workflow GitHub Actions exécute les contrôles Django et applique les migrat
 6. Dans l’admin, rechercher un patient, filtrer les rendez-vous et exécuter les actions confirmer/annuler.
 7. Comparer le superutilisateur et `secretaire1` : le secrétariat peut ajouter/modifier les rendez-vous, sans supprimer.
 8. Ouvrir l’API avec une session autorisée et comparer les mêmes droits avec le [contrat API](API.md).
-9. Depuis `/specialites/`, ouvrir le détail `/specialites/<int:pk>/`. Avec un compte équipe disposant de `add_specialty`, `change_specialty` et `delete_specialty`, créer puis modifier une spécialité via les liens de gestion. Vérifier le refus de chaque opération avec un compte sans la permission requise.
+9. Depuis `/specialites/`, ouvrir le détail `/specialites/<int:pk>/`. Avec un compte équipe disposant de `add_specialty`, `change_specialty` et `delete_specialty`, créer puis modifier une spécialité via les liens de gestion. Vérifier le refus de chaque opération avec un compte sans la permission requise. Vérifier que le formulaire et l'administration refusent un nom vide ou déjà utilisé.
 10. Associer cette spécialité à un médecin, ouvrir `/specialites/<int:pk>/supprimer/`, puis confirmer par POST. Vérifier que la spécialité et son association disparaissent, tandis que le médecin est conservé ; un simple GET doit seulement afficher la confirmation.
 
 Les noms et routes du cabinet médical sont conservés.

@@ -9,11 +9,13 @@ from django.utils import timezone
 from AppointmentApp.admin import AppointmentInline
 from AppointmentApp.models import Appointment
 
+from .forms import SpecialtyForm
 from .models import Doctor, Patient, Specialty, User
 
 
 @admin.register(Specialty)
 class SpecialtyAdmin(admin.ModelAdmin):
+    form = SpecialtyForm
     list_display = ("id", "name", "created_at", "updated_at")
     search_fields = ("name",)
     readonly_fields = ("id", "created_at", "updated_at")

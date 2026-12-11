@@ -162,6 +162,7 @@ class SupprimerSpecialite(SpecialtyStaffPermissionMixin, DeleteView):
     template_name = "AccountApp/specialty_confirm_delete.html"
     context_object_name = "specialty"
     permission_required = "AccountApp.delete_specialty"
+    http_method_names = ["get", "post", "head", "options"]
     success_url = reverse_lazy("list_specialite")
 
     def get_context_data(self, **kwargs):

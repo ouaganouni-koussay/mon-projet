@@ -2,6 +2,7 @@ from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.core.validators import MinLengthValidator, RegexValidator
 from django.db import models
+from django.urls import reverse
 from django.utils import timezone
 
 
@@ -29,6 +30,9 @@ class Specialty(models.Model):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse("specialite_detail", kwargs={"pk": self.pk})
 
 
 class Doctor(User):

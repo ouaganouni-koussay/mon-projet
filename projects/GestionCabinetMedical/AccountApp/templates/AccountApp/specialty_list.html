@@ -12,7 +12,7 @@
 {% if specialties %}
     <ul class="panel specialty-list" role="list">
         {% for specialty in specialties %}
-            <li><a href="{% url 'specialite_detail' pk=specialty.pk %}">{{ specialty.name }}</a></li>
+            <li><a href="{{ specialty.get_absolute_url }}">{{ specialty.name }}</a></li>
         {% endfor %}
     </ul>
 {% else %}
