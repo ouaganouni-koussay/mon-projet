@@ -3,16 +3,21 @@
 {% block title %}Spécialités{% endblock %}
 
 {% block content %}
-<div class="page-heading">
+<header class="specialty-banner">
     <h1>Spécialités du cabinet</h1>
     {% if request.user.is_staff and perms.AccountApp.add_specialty %}
-        <a class="button button-primary" href="{% url 'specialite_ajouter' %}">Ajouter une spécialité</a>
+        <a class="button specialty-add" href="{% url 'specialite_ajouter' %}"><span aria-hidden="true">+</span> Ajouter une spécialité</a>
     {% endif %}
-</div>
+</header>
 {% if specialties %}
-    <ul class="panel specialty-list" role="list">
+    <ul class="specialty-list" role="list">
         {% for specialty in specialties %}
-            <li><a href="{{ specialty.get_absolute_url }}">{{ specialty.name }}</a></li>
+            <li>
+                <a class="specialty-card" href="{{ specialty.get_absolute_url }}">
+                    <span>{{ specialty.name }}</span>
+                    <span class="specialty-arrow" aria-hidden="true">→</span>
+                </a>
+            </li>
         {% endfor %}
     </ul>
 {% else %}
